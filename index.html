@@ -23691,7 +23691,7 @@ const API_EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 const API_FALLBACK_BETA = 'server-side-fallback-2026-07-01', API_BINDING_BETA = 'thinking-binding-controls-2026-08-01', API_CONTEXT_BETAS = 'context-management-2025-06-27,compact-2026-01-12';
 const API_CACHE = { type: 'ephemeral', ttl: '1h' };
 // Bounds for one turn (one question and everything Claude does to answer it)
-const API_MAX_OUTPUT = 12000;   // the last value proven against the real API; the models allow 128000
+const API_MAX_OUTPUT = 128000;   // the models' own output limit (1 December 2026, Dhruv: "Can we change to 128000"); Ten questions already sends it on this key
 let API_CONTEXT_ON = false;   // clearing and compaction stay off until one real request proves them
 const API_LIMIT = { pagesPerCall: 4, idleMs: 120000, turnMs: 900000, pageEdge: 1300, jpeg: 0.85, libraryLines: 15 };
 /* Old tool results leave a long chat on Anthropic's side; the page keeps the whole history. Clearing restarts the
