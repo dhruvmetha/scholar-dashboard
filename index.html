@@ -1846,7 +1846,7 @@ body.rp-splitting, body.rp-splitting * { user-select: none !important; -webkit-u
 .rp-tabs button { background: none; border: none; color: var(--text-muted); font: inherit; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 6px; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .rp-tabs button:hover { color: var(--text); }
 .rp-tabs button.on { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.chat-root { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.chat-root { --chat-text: 13.5px; flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .chat-setup { padding: 22px 18px; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); }
 .chat-setup p { margin: 0 0 12px; }
 .chat-setup code { font-size: 12px; background: rgba(255,255,255,0.07); padding: 1px 5px; border-radius: 4px; }
@@ -1857,27 +1857,51 @@ body.rp-splitting, body.rp-splitting * { user-select: none !important; -webkit-u
 .chat-key .chat-key-err { margin: 8px 0 0; }
 .chat-code { font-size: 28px; font-weight: 600; letter-spacing: 0.18em; color: var(--text); margin: 6px 0 4px !important; font-variant-numeric: tabular-nums; }
 .chat-scroll { flex: 1; overflow: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 14px; }
-.chat-empty { color: var(--text-muted); font-size: 13px; line-height: 1.55; }
+.chat-empty { color: var(--text-muted); font-size: calc(var(--chat-text) * 13 / 13.5); line-height: 1.55; }
 .chat-empty p { margin: 2px 0 12px; }
 .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chat-msg.you { align-self: flex-end; max-width: 88%; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 12px 12px 4px 12px; padding: 8px 11px; }
-.chat-you-text { font-size: 13.5px; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-you-text { font-size: var(--chat-text); line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 .chat-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
 .chat-pills:last-child { margin-bottom: 0; }
-.chat-quote, .chat-mention { font-size: 12px; color: var(--text-secondary); background: rgba(255,255,255,0.05); border-radius: 999px; padding: 0 8px; line-height: 1.6; }
+.chat-quote, .chat-mention { font-size: calc(var(--chat-text) * 12 / 13.5); color: var(--text-secondary); background: rgba(255,255,255,0.05); border-radius: 999px; padding: 0 8px; line-height: 1.6; }
 .chat-msg.claude { position: relative; }
-.chat-md { font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); overflow-wrap: anywhere; }
+.chat-md { font-size: var(--chat-text); line-height: 1.6; color: var(--text-secondary); overflow-wrap: anywhere; }
 .chat-md > :first-child { margin-top: 0; }
+/* Chat text follows one device preference; shared notes and all panel controls keep their sizes. */
+.chat-scroll { min-height: 0; line-height: 1.6; }
+.chat-msg { flex-shrink: 0; min-width: 0; }
+.chat-root :is(.chat-scroll, .chat-attach) { font-size: var(--chat-text); }
+.chat-root :is(.chat-scroll, .chat-attach) :is(.cite-chip, .chat-att) { font-size: calc(var(--chat-text) * 12 / 13.5); }
+.chat-root :is(.chat-scroll, .chat-attach) .cp-page { font-size: calc(var(--chat-text) * 10.5 / 13.5); }
+.chat-scroll .chat-dim, .chat-scroll .chat-error { font-size: calc(var(--chat-text) * 12.5 / 13.5); }
+.chat-scroll .md :is(h1, h2, h3) { font-size: calc(var(--chat-text) * 15 / 13.5); }
+.chat-scroll .md :is(code, table) { font-size: calc(var(--chat-text) * 12.5 / 13.5); }
+.chat-scroll .md th { font-size: calc(var(--chat-text) * 12 / 13.5); }
+.chat-scroll .md pre { min-width: 0; max-width: 100%; }
+.chat-head { container-type: inline-size; min-width: 0; }
+.chat-head .rp-btn-icon { display: none; }
+@container (max-width: 459px) { .chat-head #chatHistBtn .rp-btn-label { display: none; } .chat-head #chatHistBtn .rp-btn-icon { display: inline-flex; } .chat-head #chatHistBtn { padding: 5px 7px; } }
+@container (max-width: 369px) { .chat-head .chat-new .rp-btn-label { display: none; } .chat-head .chat-new { padding: 5px 7px; } }
+@container (max-width: 340px) { .chat-head .rp-tabs { margin-left: -6px; } .chat-head .rp-tabs button { padding-left: 7px; padding-right: 7px; } .chat-head .rp-icon-btn { width: 28px; } .chat-head .rp-text-btn { padding-left: 6px; padding-right: 6px; } }
+.chat-head :is(.rp-tabs, .rp-icon-btn) { flex-shrink: 0; }
+.chat-head .rp-text-btn { white-space: nowrap; }
+#chatTextBtn { font: inherit; font-size: 14px; font-weight: 600; }
+.chat-text-menu { width: 250px; padding: 10px; background: var(--bg-raise); border-color: var(--line); color: var(--text); }
+.chat-text-label { font-size: 12px; color: var(--text-muted); padding: 0 4px 6px; }
+.chat-text-choices { display: flex; }
+.chat-text-menu .sort-item { justify-content: center; flex: 1; min-width: 44px; min-height: 44px; padding: 0; border-radius: 8px; color: var(--text); }
+.chat-text-menu [aria-checked="true"] { background: var(--accent-dim); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .chat-acts { display: flex; gap: 2px; margin-top: 2px; opacity: 0; transition: opacity 0.15s; }
 .chat-msg.claude:hover .chat-acts, .chat-msg.claude:focus-within .chat-acts { opacity: 1; }
-.chat-status { font-size: 12px; color: var(--text-muted); margin-top: 4px; animation: chat-breathe 1.6s ease-in-out infinite; }
+.chat-status { font-size: calc(var(--chat-text) * 12 / 13.5); color: var(--text-muted); margin-top: 4px; animation: chat-breathe 1.6s ease-in-out infinite; }
 .chat-status:empty { display: none; }
-.chat-status.static, .chat-auto { animation: none; font-size: 12px; color: var(--text-muted); }
+.chat-status.static, .chat-auto { animation: none; font-size: calc(var(--chat-text) * 12 / 13.5); color: var(--text-muted); }
 .chat-auto { align-self: center; text-align: center; max-width: 90%; }
 @keyframes chat-breathe { 50% { opacity: 0.45; } }
 .chat-error { font-size: 12.5px; color: #e57373; background: rgba(229,115,115,0.08); border-radius: 8px; padding: 7px 10px; }
 .chat-card { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 7px 10px; margin: 8px 0; background: rgba(255,255,255,0.02); }
-.chat-card-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.chat-card-head { display: flex; align-items: center; justify-content: space-between; font-size: calc(var(--chat-text) * 11.5 / 13.5); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
 .chat-card-btn { font: inherit; font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--accent); background: none; border: none; cursor: pointer; padding: 1px 4px; border-radius: 5px; transition: background 0.15s; }
 .chat-card-btn:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .chat-compose { padding: 8px 12px 12px; border-top: 1px solid var(--border); }
@@ -1890,7 +1914,7 @@ body.rp-splitting, body.rp-splitting * { user-select: none !important; -webkit-u
 .chat-att button:hover { color: var(--text); }
 .chat-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px 5px 10px; transition: border-color 0.15s; container-type: inline-size; }
 .chat-box:focus-within { border-color: var(--accent); }
-.chat-box textarea { width: 100%; box-sizing: border-box; background: none; border: none; resize: none; color: var(--text); font: inherit; font-size: 13.5px; line-height: 1.5; outline: none; max-height: 180px; }
+.chat-box textarea { width: 100%; box-sizing: border-box; background: none; border: none; resize: none; color: var(--text); font: inherit; font-size: var(--chat-text) !important; line-height: 1.5; outline: none; max-height: 180px; }
 .chat-box-row { display: flex; align-items: center; gap: 4px; }
 .chat-select { appearance: none; -webkit-appearance: none; field-sizing: content; min-width: 0; max-width: 118px; text-overflow: ellipsis; font: inherit; font-size: 12px; color: var(--text-muted); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 5px center; border: none; border-radius: 6px; padding: 4px 16px 4px 6px; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
 .chat-select:not(.effort) { flex-shrink: 0; }
@@ -11953,9 +11977,10 @@ pullBind();
    button underneath (as on iOS). Scrolling outside still closes it and scrolls. Short-lived hints don't count: the venue
    tooltip, and the score breakdown while it's only hovered (counted, a mouse click on its (i) closed it instead of
    keeping it open). */
-const POPOVERS = '#dailyInterestSheet.open, #saveSheet.open, #feedSortMenu, .list-menu, #readerMenu.open, .copy-dd, .interest-dropdown, .abs-popup, .relevance-popup[data-pinned], #chatHist, #keptPaperMenu, #paperMenu';
+const POPOVERS = '#dailyInterestSheet.open, #saveSheet.open, #feedSortMenu, .list-menu, #readerMenu.open, .copy-dd, .interest-dropdown, .abs-popup, .relevance-popup[data-pinned], #chatHist, #keptPaperMenu, #paperMenu, #chatTextMenu';
 let _dismissTap = null;
 function closePopovers() {
+  chatTextClose(true);
   paperMenuClose();
   dailyCloseInterestSheet();
   closeSaveSheet(); closeFeedMenu(); closeListMenu(); toggleReaderMenu(false); closeCopyDD(); closeInterestDD(); closeAbsPopup(); closeRelevancePopup();
@@ -17031,7 +17056,7 @@ setInterval(privateCallback(() => keptSoon(0)), KEPT_TICK_MS);
 function chatOfflineShown(panel) {
   if (navigator.onLine) return false;
   const input = document.getElementById('chatInput'); if (input) Chat.draftText = input.value;
-  panel.innerHTML = `<div class="rp-head">${paneHeadStart('chat')}<span class="grow"></span>${chatHistoryControlsHTML()}${paneClose('chat')}</div><div class="chat-root" id="chatRoot" data-offline="1"><div class="chat-setup"><p>Chat needs a connection.</p></div><div class="chat-scroll" id="chatScroll"></div></div>`;
+  panel.innerHTML = chatHeadHTML(true) + `<div class="chat-root" id="chatRoot" style="--chat-text:${chatTextSize}px" data-offline="1"><div class="chat-setup"><p>Chat needs a connection.</p></div><div class="chat-scroll" id="chatScroll"></div></div>`;
   if (chatAvailable() && Chat.pid===_reader.paper?.id) renderChatMessages();
   return true;
 }
@@ -22934,6 +22959,124 @@ async function chatConnect() { const _authEpoch = capturePrivateEpoch();
   } catch (e) { checkPrivateEpoch(_authEpoch); Chat.status = 'offline'; renderChatPanel(true); }
 }
 
+const CHAT_TEXT_KEY = 'scout_chat_text_v1';
+const CHAT_TEXT_SIZES = [13.5, 15, 16.5, 18, 20], CHAT_TEXT_NAMES = ['Smallest', 'Small', 'Medium', 'Large', 'Largest'];
+let chatTextSize = (() => {
+  try { const value = Number(localStorage.getItem(CHAT_TEXT_KEY)); return CHAT_TEXT_SIZES.includes(value) ? value : CHAT_TEXT_SIZES[0]; }
+  catch (e) { return CHAT_TEXT_SIZES[0]; }
+})();
+function chatHeadHTML(offline = false) {
+  return `<div class="rp-head chat-head">${paneHeadStart('chat')}<span class="grow"></span><button class="rp-icon-btn ${Chat.refreshing ? 'spinning' : ''}" id="chatRefreshBtn" onclick="chatRefresh()" title="Reload this chat" aria-label="Reload chat"${offline || Chat.refreshing ? ' disabled' : ''}>${ICON_REFRESH}</button><button class="rp-icon-btn" id="chatTextBtn" onclick="chatTextToggle(this)" title="Text size" aria-label="Text size" aria-haspopup="menu" aria-expanded="false">Aa</button>${chatHistoryControlsHTML()}${paneClose('chat')}</div>`;
+}
+function chatTextToggle(btn) {
+  if (document.getElementById('chatTextMenu')) { chatTextClose(true); return; }
+  closePopovers();
+  const menu = document.createElement('div');
+  menu.id = 'chatTextMenu'; menu.className = 'sort-menu chat-text-menu';
+  menu.setAttribute('role', 'menu'); menu.setAttribute('aria-labelledby', 'chatTextLabel');
+  menu.innerHTML = `<div class="chat-text-label" id="chatTextLabel">Text size</div><div class="chat-text-choices" role="group" aria-labelledby="chatTextLabel">${CHAT_TEXT_SIZES.map((size, i) => `<button class="sort-item" type="button" role="menuitemradio" aria-label="${CHAT_TEXT_NAMES[i]}" aria-checked="${size === chatTextSize}" data-size="${size}" style="font-size:${size}px" onclick="chatTextSet(Number(this.dataset.size))">A</button>`).join('')}</div>`;
+  menu.onkeydown = chatTextKey;
+  document.body.appendChild(menu);
+  btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', menu.id);
+  chatTextPlace();
+  window.addEventListener('resize', chatTextPlace);
+  document.addEventListener('scroll', chatTextPlace, true);
+  window.visualViewport?.addEventListener('resize', chatTextPlace);
+  window.visualViewport?.addEventListener('scroll', chatTextPlace);
+  menu._observer = new MutationObserver(() => { if (!document.getElementById('chatTextBtn') || !chatShown() || !document.getElementById('reader').matches('.open.panel-open:not(.panel-leaving)')) chatTextClose(); else chatTextPlace(); });
+  menu._observer.observe(document.getElementById('reader'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-active'] });
+  menu.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
+}
+function chatTextPlace() {
+  const menu = document.getElementById('chatTextMenu'), btn = document.getElementById('chatTextBtn');
+  if (!menu) return;
+  if (!btn) { chatTextClose(); return; }
+  btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', menu.id);
+  placeFixedMenu(menu, btn.getBoundingClientRect());
+}
+function chatTextClose(focusBack = false) {
+  const menu = document.getElementById('chatTextMenu');
+  if (!menu) return;
+  menu._observer?.disconnect(); menu.onkeydown = null;
+  window.removeEventListener('resize', chatTextPlace);
+  document.removeEventListener('scroll', chatTextPlace, true);
+  window.visualViewport?.removeEventListener('resize', chatTextPlace);
+  window.visualViewport?.removeEventListener('scroll', chatTextPlace);
+  menu.remove();
+  const btn = document.getElementById('chatTextBtn');
+  if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.removeAttribute('aria-controls'); }
+  if (focusBack) {
+    btn?.focus({ preventScroll: true });
+    // A touch's compatibility mouse events can move focus after pointerup dismisses the menu.
+    requestAnimationFrame(() => { if (!document.getElementById('chatTextMenu')) document.getElementById('chatTextBtn')?.focus({ preventScroll: true }); });
+  }
+}
+function chatTextKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+  const items = [...e.currentTarget.querySelectorAll('[role="menuitemradio"]')], i = items.indexOf(document.activeElement), k = e.key;
+  if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(k)) items[(i + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+  else if (k === 'Home' || k === 'End') items[k === 'Home' ? 0 : items.length - 1].focus();
+  else if (k === 'Escape' || k === 'Tab') chatTextClose(true);
+  else return;
+  e.preventDefault(); e.stopPropagation();
+}
+function chatTextSet(size) {
+  if (!CHAT_TEXT_SIZES.includes(size)) return;
+  const root = document.getElementById('chatRoot'), box = document.getElementById('chatScroll');
+  const place = box ? chatResizePlace(box) : () => {};
+  chatTextSize = size;
+  try { checkedStorageSet(CHAT_TEXT_KEY, String(size)); } catch (e) {}
+  if (root) root.style.setProperty('--chat-text', size + 'px');
+  const input = document.getElementById('chatInput'); if (input) chatGrow(input);
+  place();
+  // A markdown render already awaiting its libraries must restore the new reading place, too.
+  if (_chatSettling?.box === box) { _chatSettling.top = box.scrollTop; _chatSettling.resize = place; }
+  document.querySelectorAll('#chatTextMenu [role="menuitemradio"]').forEach(item => item.setAttribute('aria-checked', String(Number(item.dataset.size) === size)));
+  chatTextPlace();
+}
+/* Keep the first visible line at the same height, including within a single long answer. Store the text offset in
+   its message so a pending markdown render can replace nodes without losing the anchor. */
+function chatResizePlace(box) {
+  const { stick } = chatReaderPlace(box), moves = _chatMoves, r = box.getBoundingClientRect();
+  let index = -1, offset = 0, y = 0;
+  // Measure text directly: hit-testing here would hit the open size menu above the conversation.
+  for (const [i, message] of [...box.children].entries()) {
+    const mr = message.getBoundingClientRect(); if (mr.bottom <= r.top + 8 || mr.top >= r.bottom) continue;
+    const walk = document.createTreeWalker(message, NodeFilter.SHOW_TEXT); let node, total = 0;
+    while ((node = walk.nextNode())) {
+      const range = document.createRange(); range.selectNodeContents(node);
+      const visible = [...range.getClientRects()].some(line => line.bottom > r.top + 8 && line.top < r.bottom && line.height > 0);
+      if (visible && node.length) {
+        let lo = 0, hi = node.length - 1;
+        while (lo < hi) {
+          const mid = Math.floor((lo + hi) / 2); range.setStart(node, mid); range.setEnd(node, mid + 1);
+          if (range.getBoundingClientRect().bottom > r.top + 8) hi = mid; else lo = mid + 1;
+        }
+        range.setStart(node, lo); range.setEnd(node, lo + 1);
+        index = i; offset = total + lo; y = range.getBoundingClientRect().top; break;
+      }
+      total += node.length;
+    }
+    if (index >= 0) break;
+  }
+  const top = box.scrollTop;
+  return () => {
+    if (!box.isConnected || moves !== _chatMoves) return;
+    if (stick) { box.scrollTop = box.scrollHeight; return; }
+    const message = box.children[index];
+    if (message) {
+      const walk = document.createTreeWalker(message, NodeFilter.SHOW_TEXT); let node, left = offset;
+      while ((node = walk.nextNode())) {
+        if (left >= node.length) { left -= node.length; continue; }
+        const range = document.createRange(); range.setStart(node, left); range.setEnd(node, left + 1);
+        box.scrollTop += range.getBoundingClientRect().top - y;
+        return;
+      }
+    }
+    box.scrollTop = top;
+  };
+}
+
 /* The chat view is built once per paper and then updated in place, so the panel's other re-renders
    (notes syncing, etc.) never disturb what you're typing */
 function renderChatPanel(force) {
@@ -22957,7 +23100,7 @@ function renderChatPanel(force) {
   const ready = Chat.status === 'ready';
   const loading = pid && Chat.loadedFor !== pid;
   if (loading) chatOpen();   // another paper: load its chat first
-  const head = `<div class="rp-head">${paneHeadStart('chat')}<span class="grow"></span><button class="rp-icon-btn ${Chat.refreshing ? 'spinning' : ''}" id="chatRefreshBtn" onclick="chatRefresh()" title="Reload this chat" aria-label="Reload chat"${Chat.refreshing ? ' disabled' : ''}>${ICON_REFRESH}</button>${chatHistoryControlsHTML()}${paneClose('chat')}</div>`;
+  const head = chatHeadHTML();
   if (loading && ready) { if (!root || root.dataset.paper !== pid) chatConnectingRender(panel, head, pid); return; }   // never blank, never another paper's chat while this one loads
   const keyField = `<input type="password" id="chatKey" class="pp-input chat-key-input" placeholder="Paste your Claude API key" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="ui-btn ui-btn-primary" onclick="chatUseKey()">Use this key</button><p class="chat-dim">It stays on this device.</p><p class="chat-error chat-key-err" id="chatKeyErr" role="alert" hidden></p>`;
   const keyBlock = isOwner() && !apiKey() ? `<div class="chat-key">${keyField}</div>` : '';   // under each state's first line (4 November 2026)
@@ -22983,7 +23126,7 @@ function renderChatPanel(force) {
          <div class="chat-box"><textarea id="chatInput" rows="1" placeholder="Ask about this paper…" oninput="chatInputChanged(this)" onkeydown="chatKey(event)"></textarea>
            <div class="chat-box-row"><button class="rp-icon-btn sm" onclick="startFigureSelect()" title="Ask about a figure: drag a box on the page" aria-label="Ask about a figure">${ICON_FIGURE}</button><button class="rp-icon-btn sm" onmousedown="event.preventDefault()" onclick="chatAddPaper()" title="Bring in another paper (or type @ and its name in your message)" aria-label="Bring in another paper">${ICON_PAPER}</button><span class="grow"></span>${chatSelectsHTML()}<button class="chat-send" id="chatSend" onclick="chatSendOrStop()" aria-label="Send">${ICON_SEND}</button></div></div></div>`
     : `<div class="chat-setup">${setup[Chat.status] || setup.setup}</div>`);
-  panel.innerHTML = head + `<div class="chat-root" id="chatRoot" data-paper="${dataAttr(pid)}" data-status="${Chat.status}">${body}</div>`;
+  panel.innerHTML = head + `<div class="chat-root" id="chatRoot" style="--chat-text:${chatTextSize}px" data-paper="${dataAttr(pid)}" data-status="${Chat.status}">${body}</div>`;
   _chatNewView = false;
   if (Chat.status === 'unknown') chatOpen();   // shown before anything asked the laptop (the reader opened on Chat): ask now
   if (Chat.pid===pid && (ready || Chat.messages.length)) renderChatMessages(keepTop === null ? 'bottom' : { top: keepTop });
@@ -22998,7 +23141,7 @@ function chatConnectingRender(panel, head, pid) {
   const shapes = `<div class="chat-empty skeleton-wrap sk-chat" aria-hidden="true"><p class="sk-line"><i class="sk" style="width:58%"></i></p><div class="chat-chips">${[113, 133, 75, 88, 156].map(w => `<i class="sk sk-chat-chip" style="width:${w}px"></i>`).join('')}</div></div>`;
   // the message field is a field as the ready box has (disabled, out of reach), so its line sits exactly where it will
   const compose = `<div class="chat-compose" aria-hidden="true"><div class="chat-box skeleton-wrap sk-chat-box"><textarea rows="1" disabled tabindex="-1"></textarea><div class="chat-box-row"><i class="sk sk-chat-ic"></i><i class="sk sk-chat-ic"></i><span class="grow"></span><i class="sk sk-chat-sel"></i><i class="sk sk-chat-sel"></i><i class="sk sk-chat-send"></i></div></div></div>`;
-  panel.innerHTML = head + `<div class="chat-root" id="chatRoot" data-paper="${dataAttr(pid)}" data-status="${Chat.status}" aria-busy="true"><div class="chat-scroll" id="chatScroll"><p class="sr-only" role="status">Connecting…</p>${shapes}</div>${compose}</div>`;
+  panel.innerHTML = head + `<div class="chat-root" id="chatRoot" style="--chat-text:${chatTextSize}px" data-paper="${dataAttr(pid)}" data-status="${Chat.status}" aria-busy="true"><div class="chat-scroll" id="chatScroll"><p class="sr-only" role="status">Connecting…</p>${shapes}</div>${compose}</div>`;
   if (Chat.status === 'unknown') chatOpen();   // shown before anything asked the laptop (the reader opened on Chat): ask now
   if (Chat.pid === pid && Chat.messages.length) renderChatMessages('bottom');
 }
@@ -23024,6 +23167,7 @@ function toggleChatHistory(e) {
   const old = document.getElementById('chatHist');
   if (old) { if (old._close) old._close(); else old.remove(); return; }
   const btn = document.getElementById('chatHistBtn'); if (!btn) return;
+  closePopovers();
   const day = t => t ? new Date(t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
   const el = document.createElement('div');
   el.id = 'chatHist'; el.className = 'chat-hist'; el.setAttribute('role', 'menu');
@@ -23083,7 +23227,7 @@ function chatReaderPlace(box, mode) {
 }
 function chatPlacer(box, mode) {
   const { stick, top } = chatReaderPlace(box, mode), moves = _chatMoves, record = _chatSettling = { box, top, moves };
-  const place = () => { if (moves === _chatMoves) box.scrollTop = stick ? box.scrollHeight : top; };
+  const place = () => { if (moves === _chatMoves) { if (record.resize) record.resize(); else box.scrollTop = stick ? box.scrollHeight : top; } };
   place.done = () => { if (_chatSettling === record) _chatSettling = null; };   // an older redraw finishing leaves a newer one's record alone
   return place;
 }
@@ -24323,8 +24467,8 @@ async function chatSettleBridge(pid) {
 }
 function chatHistoryControlsHTML() {
   if (!chatAvailable() || Chat.loadedFor!==_reader.paper?.id) return '';
-  return ((Chat.history || []).some(c => c.id !== 'current') ? `<button class="rp-text-btn" id="chatHistBtn" onclick="toggleChatHistory(event)" title="Earlier chats about this paper" aria-label="Earlier chats" aria-haspopup="true">Earlier chats ▾</button>` : '')
-    + `<button class="rp-text-btn" onclick="chatNew()" title="Start a fresh conversation about this paper (this one is kept)">${ICON_PLUS}New chat</button>`;
+  return ((Chat.history || []).some(c => c.id !== 'current') ? `<button class="rp-text-btn" id="chatHistBtn" onclick="toggleChatHistory(event)" title="Earlier chats about this paper" aria-label="Earlier chats" aria-haspopup="true"><span class="rp-btn-icon">${ICON_HISTORY}</span><span class="rp-btn-label">Earlier chats ▾</span></button>` : '')
+    + `<button class="rp-text-btn chat-new" onclick="chatNew()" title="Start a fresh conversation about this paper (this one is kept)" aria-label="New chat">${ICON_PLUS}<span class="rp-btn-label">New chat</span></button>`;
 }
 /* ---- end encrypted Scout conversations ---- */
 /* ---- one turn on the API ---- */
