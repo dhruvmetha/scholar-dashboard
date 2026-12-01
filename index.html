@@ -260,8 +260,8 @@ html.private-locked:has(#privateAccess[data-state="loading"]:not([hidden])):has(
 #skeleton .ls-link .sk-list-text .sk + .sk { height: 10px; }
 #skeleton .sk-search-input { flex: 1; min-height: 44px; display: flex; align-items: center; }
 #skeleton .sk-search-input .sk { width: 150px; }
-#skeleton .sk-search-sort { margin-left: auto; pointer-events: none; }
-#skeleton .sk-search-status { width: auto; height: 12px; min-width: 0; overflow: hidden; color: transparent; white-space: nowrap; line-height: 12px; }   /* the count's slot (design fixes round 2, G11) */
+#skeleton .sk-search-sort { margin-left: 0; pointer-events: none; }
+#skeleton .sk-search-status { width: auto; max-width: 100%; height: auto; min-height: 1lh; min-width: 0; align-self: flex-start; overflow: hidden; color: transparent; white-space: normal; line-height: inherit; font-style: normal; }   /* the count's slot (design fixes round 2, G11) */
 @media (max-width: 600px) { #skeleton .sk-search-status { font-size: 12px; } }
 #skeleton .sk-search-card { padding: 12px 0; border-bottom: 1px solid var(--line); }
 #skeleton .sk-search-title { font-size: 19px; line-height: 1.3; }
@@ -1044,6 +1044,53 @@ html:not(.no-hover) .ctl-btn:hover .ctl-pill, .ctl-btn[aria-expanded="true"] .ct
 .ctl-btn:focus-visible { outline: none; }
 .ctl-btn:focus-visible .ctl-pill { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ctl-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Filters panel: the shared controls, chips and save-sheet shell. */
+.feed-ctl, .lb-int, .filter-controls { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; max-width: 100%; min-width: 0; }
+.feed-ctl::-webkit-scrollbar, .lb-int::-webkit-scrollbar, .filter-controls::-webkit-scrollbar { display: none; }
+.filter-controls { display: flex; align-items: center; gap: 8px; }
+.filter-values { display: contents; }
+.filter-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12px; }
+.filter-chip.chip { flex: none; display: inline-flex; align-items: center; gap: 0; max-width: 260px; min-height: 44px; margin: 0; padding: 0; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-dim); color: var(--accent); }
+.filter-chip button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.filter-chip-name { min-width: 44px; padding: 0 4px 0 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-chip-x { flex: none; min-width: 44px; font-size: 18px; }
+.filter-clear { flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+#filtersOverlay { background: var(--glass); }
+#filtersSheet { --text-muted: var(--text-muted-raised); max-width: none; height: 100%; max-height: 100%; background: var(--bg-surface); color: var(--text); }
+.filters-head { position: relative; display: flex; align-items: center; flex: none; gap: 12px; padding: 16px 12px 6px; border-bottom: 1px solid var(--line); }
+.filters-head h2 { font-size: 19px; font-weight: 700; }
+.filters-close { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--text); font: inherit; font-size: 22px; cursor: pointer; }
+.filters-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 20px; }
+.filters-body section { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.filters-body section:last-child { border-bottom: 0; }
+.filters-body h3 { font-size: 16px; margin-bottom: 10px; }
+.filter-group { color: var(--text-muted); font-size: 12px; margin: 12px 0 4px; }
+.filter-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.filter-option::before { content: ''; flex: none; width: 19px; height: 19px; border: 1px solid var(--text-muted); border-radius: 4px; }
+.filter-option[role=radio]::before { border-radius: 50%; }
+.filter-option[aria-checked=true]::before { content: '✓'; text-align: center; font-size: 14px; line-height: 18px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.filter-option-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.filter-count, .filter-option[data-zero] .filter-option-name { color: var(--text-muted); }
+.filter-count { font-size: 13px; font-variant-numeric: tabular-nums; }
+.filters-body input, .filters-body select { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 15px; }
+#filterVenueSearch { width: 100%; margin-bottom: 8px; }
+.filter-years { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-year { min-height: 44px; border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; background: none; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.filter-year[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.filter-range { display: flex; gap: 16px; margin-top: 16px; }
+.filter-range label { flex: 1; min-width: 0; color: var(--text-muted); font-size: 13px; }
+.filter-range select { display: block; width: 100%; margin-top: 4px; }
+.filters-foot { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); }
+#filtersApply { min-height: 44px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+#filtersApply:disabled { opacity: .45; cursor: default; }
+@media (max-width:819px) {
+  #filtersSheet .filters-head { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+  #filtersSheet .sh-grip { top: calc(6px + env(safe-area-inset-top, 0px)); }
+}
+@media (min-width:820px) {
+  #filtersSheet { top: 50%; bottom: auto; transform: translateY(-50%); width: min(580px, calc(100% - 48px)); height: auto; max-height: min(88dvh, 900px); border: 1px solid var(--line); border-radius: 16px; }
+  #filtersSheet .sh-grip { display: none; }
+}
 /* the posts stop under the head's measured height (feedHeadMeasure): j, k and Back never leave one behind it */
 .feed .post { scroll-margin-top: var(--feed-head-h, 0px); }
 /* the two menus: a black popover with X's light glow, under the button that opened it */
@@ -1298,7 +1345,7 @@ body:has(#saveBar.visible[data-state="push"]) .main-scroll, body:has(#saveBar.vi
 /* SEARCH PAGE: Scout's search box, folding rail and phone sheet. */
 .search-results { display: grid; grid-template-columns: minmax(0,1fr); max-width: 1080px; margin: 0 auto; padding: 24px 20px 32px; --text-muted: var(--text-muted-raised); }
 .search-results [hidden] { display: none !important; }
-.search-results button, .search-results input, .search-results select { font: inherit; }
+.search-results button:not(:where(.ctl-btn)), .search-results input, .search-results select { font: inherit; }
 .search-results button { cursor: pointer; }
 .search-results .sf { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 48px; padding: 7px 8px 7px 42px; border: 1px solid rgba(255,255,255,0.34); border-radius: 12px; background: rgba(255,255,255,0.06); }
 .search-results .sf:focus-within { border-color: var(--accent); }
@@ -1315,9 +1362,9 @@ body:has(#saveBar.visible[data-state="push"]) .main-scroll, body:has(#saveBar.vi
 .search-results .seg button { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
 .search-results .seg button[aria-pressed="true"] { background: rgba(255,255,255,0.1); color: var(--text); }
 .search-results .help { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border: 0; background: none; font-size: 20px; color: var(--text-muted); }
-.search-results .res-bar { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; min-height: 36px; font-size: 13px; color: var(--text-muted); }
+.search-results .res-bar { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 14px 0 0; min-height: 36px; font-size: 13px; color: var(--text-muted); }
 .search-results #searchSortSlot, .search-results #searchFilterSlot { display: contents; }
-.search-results #searchSortBtn { margin-left: auto; }
+.search-results #searchSortBtn { margin-left: 0; }
 .search-results .sb-page { display: contents; }
 .search-results .search-body { min-width: 0; margin-top: 10px; }
 .search-results #searchRows .top-row { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 12px 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 160px; }
@@ -3420,7 +3467,6 @@ body.feed-two:has(#feedPane:not([hidden]) .fp-acts):has(#saveSheet.open.pop) #to
  #skeleton .sk-listing-left .search-results{padding:0}
  #skeleton .sk-listing-left .search-box-wrap{padding:16px}
  #skeleton .sk-listing-left .search-body{padding:0 16px;margin:0}
- #skeleton .sk-listing .sk-search-sort{margin-left:0}
  #skeleton .sk-listing .sk-search-title{font-size:14.5px;line-height:1.4}
  #skeleton .sk-listing .sk-search-title .sk-line + .sk-line{display:flex}
  #skeleton .sk-listing .sk-search-actions{display:none}
@@ -3431,10 +3477,6 @@ body.feed-two:has(#feedPane:not([hidden]) .fp-acts):has(#saveSheet.open.pop) #to
 
 .fp-acts:empty{display:none}
 
-@media (min-width:820px) and (min-height:501px), (min-width:820px) and (hover:hover), (min-width:820px) and (pointer:fine){
- #skeleton .sk-listing .res-bar{flex-wrap:wrap}
- #skeleton .sk-listing .sk-search-status{height:auto;min-width:auto;overflow:visible;white-space:normal;line-height:inherit;font-style:normal}
-}
 </style>
 </head>
 <body>
@@ -3543,7 +3585,7 @@ body.feed-two:has(#feedPane:not([hidden]) .fp-acts):has(#saveSheet.open.pop) #to
   </div>
   <div class="res-bar">
     <span id="searchStatus" role="status" aria-live="polite" aria-atomic="true"></span>
-    <span id="searchSortSlot"></span><span id="searchFilterSlot"></span>
+    <div class="filter-controls"><span id="searchSortSlot"></span><span id="searchFilterSlot"></span></div>
   </div>
 </div>
 <div class="sb-page">
@@ -5602,13 +5644,14 @@ function dynamicRelevance(p) {
   const sc = paperScore(p);
   return sc >= SCORE_CUTS.definitely ? 'definitely' : sc >= SCORE_CUTS.probably ? 'probably' : 'mildly';
 }
-/* Best: relevance only, with no date factor (Phase 31). With one interest chosen, that interest's strength for the
-   paper comes first (about, then partly, then touches), then the paper's score; with All interests, the score alone.
+/* Best: relevance only, with no date factor (Phase 31). With interests chosen, the strongest selected interest for
+   the paper comes first (about, then partly, then touches), then the paper's score; with All interests, the score alone.
    A tie goes to the newer release (releaseDay), then to the id, so the order is total and the same on every device
    whatever order the papers came in. Sorts arr in place and returns it.
    `scale(p)` multiplies the score and is 1 unless a caller passes one: the one place a later weight on the score
    plugs in (Phase 25b's taste factor goes here, from For you's Best branch, not into bestKey). */
 function interestStrengthRank(p, interest) {
+  if (Array.isArray(interest)) return Math.max(0, ...interest.map(n => interestStrengthRank(p, n)));
   if (!interest) return 0;
   const view = strengthView(p);
   if (!view.matches.includes(interest)) return 0;
@@ -6087,9 +6130,22 @@ let _listSig = null;
    two list-times maps (newest entry per name): mergeReading, protected, spreads into a plain object and an assignment
    of __proto__ there sets the prototype instead of a key. */
 const hasOwn = (o, n) => !!o && Object.prototype.hasOwnProperty.call(o, n);
+/* Keep the full set only while its first value agrees with the legacy single choice. An older page can
+   change that choice; then the new page falls back to that one value instead of reviving stale picks. */
+function listInterestFields(row, prior = {}) {
+  if (!hasOwn(row, 'interest')) return !row.deleted && hasOwn(prior, 'interest') ? listInterestFields(prior) : {};
+  const interest = typeof row.interest === 'string' ? row.interest : null;
+  const full = Array.isArray(row.interests) ? row.interests : Array.isArray(prior.interests) ? prior.interests : null;
+  return { interest, ...(full ? { interests: full.every(n => typeof n === 'string') && (full[0] || null) === interest ? [...new Set(full)] : interest ? [interest] : [] } : {}) };
+}
 function mergeListMeta(a, b) {
   const out = Object.create(null);
-  for (const src of [a, b]) if (src && typeof src === 'object') for (const n of Object.keys(src)) { const e = src[n]; if (e && typeof e === 'object' && (!hasOwn(out, n) || (e.at || '') > (out[n].at || ''))) out[n] = e; }
+  for (const src of [a, b]) if (src && typeof src === 'object') for (const n of Object.keys(src)) {
+    const e = src[n]; if (!e || typeof e !== 'object') continue;
+    const prior = out[n];
+    if (!prior || (e.at || '') > (prior.at || '')) out[n] = { ...e, ...listInterestFields(e, prior) };
+    else out[n] = { ...prior, ...listInterestFields(prior, e) };
+  }
   return out;
 }
 /* List definitions belong to the owner, apart from the papers and the notes password. A list has a stable id;
@@ -6110,7 +6166,7 @@ function listDefsParse(text) {
         !(r.interest === null || typeof r.interest === 'string') ||
         !Array.isArray(r.names) || !r.names.every(nameOK) || !r.names.includes(r.name) ||
         (r.restores !== undefined && (typeof r.restores !== 'string' || !r.restores || r.restores.length > 1000))) bad();
-    out[id] = { name: r.name, names: [...new Set(r.names)], created: r.created, at: r.at, interest: r.interest, deleted: r.deleted, ...(r.restores ? { restores: r.restores } : {}) };
+    out[id] = { name: r.name, names: [...new Set(r.names)], created: r.created, at: r.at, ...listInterestFields(r), deleted: r.deleted, ...(r.restores ? { restores: r.restores } : {}) };
   }
   return out;
 }
@@ -6145,8 +6201,8 @@ function listDefsChange(changes) {
       entries = [[id, { name: n, names: [n], created: m.created || now, at: now, interest: null, deleted: false, ...(m.restores ? { restores: m.restores } : {}) }]];
     }
     for (const [id, r] of entries) {
-      const now = { ...r, deleted: !!m.deleted, interest: hasOwn(m, 'interest') ? m.interest : r.interest };
-      if (!ListDefs.rows[id] || now.deleted !== r.deleted || now.interest !== r.interest) listDefEdit(id, { ...now, at: new Date().toISOString() });
+      const now = { ...r, deleted: !!m.deleted, ...listInterestFields(hasOwn(m, 'interest') ? m : r, r) };
+      if (!ListDefs.rows[id] || now.deleted !== r.deleted || now.interest !== r.interest || JSON.stringify(now.interests) !== JSON.stringify(r.interests)) listDefEdit(id, { ...now, at: new Date().toISOString() });
     }
   }
   if (ListDefs.edits.size) showSaveBar();
@@ -6171,12 +6227,16 @@ function mergeListDefs(text) {
       if (prior) {
         const [other, r] = prior;
         if (r.created !== e.now.created) throw Object.assign(new Error('A list with that name was made on another device. Pick a new name before saving.'), { fatal: true });
-        rows[other] = { ...r, interest: e.now.interest || r.interest };   // the same legacy list first saved by two devices
+        const choice = e.now.interest || Array.isArray(e.now.interests) ? e.now : r;
+        rows[other] = { ...r, ...listInterestFields(choice, r) };   // the same legacy list first saved by two devices
       } else rows[id] = e.now;
       continue;
     }
     const next = { ...remote, names: [...new Set(remote.names.concat(e.now.names))] };
-    for (const f of ['name', 'interest', 'deleted']) if (!e.was || e.now[f] !== e.was[f]) next[f] = e.now[f];
+    for (const f of ['name', 'deleted']) if (!e.was || e.now[f] !== e.was[f]) next[f] = e.now[f];
+    // The legacy scalar and full set are one choice. A changed remainder must carry its first value too.
+    const choiceChanged = !e.was || ['interest', 'interests'].some(f => JSON.stringify(e.now[f]) !== JSON.stringify(e.was[f]));
+    Object.assign(next, listInterestFields(choiceChanged ? e.now : remote, choiceChanged ? remote : e.now));
     if (next.name !== remote.name && Object.entries(rows).some(([other, r]) => other !== id && r.names.includes(next.name) && !listDefAncestors(next.restores, rows).has(other))) {
       throw Object.assign(new Error(`A list called ${esc(next.name)} was made on another device. Rename your list before saving.`), { fatal: true });
     }
@@ -6216,7 +6276,7 @@ function listDefsApply() {
     } } });
     if (!r.deleted) {
       const old = r.names.map(n => prior[n]).find(m => m && !m.deleted) || {};
-      meta[r.name] = { ...old, created: r.created, at: r.at, interest: r.interest };
+      meta[r.name] = { ...old, created: r.created, at: r.at, ...listInterestFields(r, old) };
       if (r.interest) ListView.interest.set(r.name, r.interest); else ListView.interest.delete(r.name);
       listEvForget(r.name);
     }
@@ -6251,7 +6311,7 @@ function listMetaAll() {
   const out = mergeListMeta(listMetaLocal(), Vault.index && Vault.index.lists);
   if (ListDefs.ready) Object.values(ListDefs.rows).forEach(r => {
     r.names.forEach(n => { if ((r.deleted || n !== r.name) && !listDefLive(n)) out[n] = { deleted: true, at: r.at }; });
-    if (!r.deleted) out[r.name] = { ...(out[r.name] || {}), created: r.created, at: r.at, deleted: false, interest: r.interest };
+    if (!r.deleted) out[r.name] = { ...(out[r.name] || {}), created: r.created, at: r.at, deleted: false, ...listInterestFields(r, out[r.name] || {}) };
   });
   return out;
 }
@@ -6259,9 +6319,9 @@ function saveListMeta(changes) {
   requireOwner();
   listDefsChange(changes);
   const all = listMetaLocal();
-  Object.keys(changes).forEach(n => { all[n] = changes[n]; });   // a change wins over what was kept, whatever its time
+  Object.keys(changes).forEach(n => { all[n] = { ...changes[n], ...listInterestFields(changes[n], all[n]) }; });   // a change wins over what was kept, whatever its time
   privateSet(LISTMETA_KEY, JSON.stringify(all));
-  if (Vault.key && Vault.index) { const lists = mergeListMeta(Vault.index.lists, null); Object.keys(changes).forEach(n => { lists[n] = changes[n]; }); Vault.index.lists = lists; nfSave('_index.json', Vault.index).catch(privateCallback(() => {})); }
+  if (Vault.key && Vault.index) { const lists = mergeListMeta(Vault.index.lists, null); Object.keys(changes).forEach(n => { lists[n] = { ...changes[n], ...listInterestFields(changes[n], lists[n]) }; }); Vault.index.lists = lists; nfSave('_index.json', Vault.index).catch(privateCallback(() => {})); }
 }
 /* Phase 25: a changed list's entry also keeps when each of its papers was added (`added`: a new member now, or the time
    an Undo puts back, _listAddAt; a paper that left goes) and what is not for it (`notFor`) */
@@ -6276,7 +6336,7 @@ function touchListMeta() {
       _listAddAt.delete(n + '\u0000' + k);
       if (t) added[k] = t;
     });
-    changes[n] = { created: (m && m.created) || (hasOwn(was, n) ? listDates(n).created : now), at: now, added, ...(m && hasOwn(m, 'interest') ? { interest: m.interest } : {}), ...(m && Array.isArray(m.notFor) ? { notFor: m.notFor } : {}) };
+    changes[n] = { created: (m && m.created) || (hasOwn(was, n) ? listDates(n).created : now), at: now, added, ...(m && hasOwn(m, 'interest') ? listInterestFields(m) : {}), ...(m && Array.isArray(m.notFor) ? { notFor: m.notFor } : {}) };
   });
   Object.keys(was).forEach(n => { if (!hasOwn(sigs, n)) changes[n] = { deleted: true, at: now }; });
   _listSig = sigs;
@@ -6579,10 +6639,10 @@ function refreshReceive(r) {
    view it was made in: leaving or rebuilding the feed (Feed.gen) or another view ends it. Phase 22: a plain result (a
    return's, or Show's or a check's after one) says the same without a count (Dhruv's standing rule). */
 function refreshPill(out) {
-  const chip = feedActive() && feedCtlOn() ? Feed.interest : null, v = out.ids.length, a = out.all.length;
+  const chip = feedActive() ? filterInterests(feedScreen()).join(', ') || null : null, v = out.ids.length, a = out.all.length;
   const msg = out.plain ? (!a ? 'Nothing new yet' : chip !== null && v ? `New papers in ${esc(chip)}` : 'New papers')
     : chip !== null && a ? `${v} new in ${esc(chip)}&nbsp;&middot; ${a} in all` : v ? `${v} new ${v === 1 ? 'paper' : 'papers'}` : 'Nothing new yet';
-  if (!a || !feedActive() || !feedCtlOn() || SortBy.foryou !== 'best') { toast(msg, null, { pill: true }); return; }
+  if (!a || !feedActive() || projectMode() || Feed.mode === 'daily' || feedSort() !== 'best') { toast(msg, null, { pill: true }); return; }
   const gen = Feed.gen, view = feedViewKey(), keep = v > 0;
   const go = () => { if (feedActive() && Feed.gen === gen && feedViewKey() === view) setFeedView('new', keep ? Feed.interest : null, !keep); };
   toast(msg, go, { pill: true, actionLabel: keep ? 'See them in Recently added' : 'See all in Recently added', duration: 8000 });
@@ -6959,7 +7019,7 @@ function skeletonHTML(hash) {
     const backIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
     const back = `<span class="sk-back">${backIcon}</span>`;
     const picker = (label = 'All interests', key = 'picker') => `<div class="sk-daily-picker" data-sk="${key}"><span class="sk-daily-picker-name">${label}</span>${chevron}</div>`;
-    const filter = '<span class="ctl-btn ctl-filter" data-sk="filter"><span class="ctl-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></span></span>';
+    const filter = '<span class="ctl-btn ctl-filter" data-sk="filter"><span class="ctl-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>Filters</span></span>';
     const tabs = active => `<div class="feed-head" data-sk="head"><div class="feed-tabs home" data-sk="tabs"><div class="ft-tabs">${['For you', 'Following', 'Daily'].map((t, i) => `<span class="tab${i === active ? ' on' : ''}">${t}</span>`).join('')}</div></div>${active < 2 ? `<div class="feed-ctl"><span class="ctl-btn ctl-sort" data-sk="sort"><span class="ctl-pill">${active === 0 ? 'Best' : 'Recently added'}${chevron}</span></span>${filter}</div>` : ''}</div>`;
     const posts = (list = false) => [84, 72, 90].map(w => `<div class="skpost" data-sk="card"><div class="sk-meta" data-sk="meta">${lines(1, 38)}</div><div class="sk-title" data-sk="title">${lines(2, w)}</div><div class="sk-dek" data-sk="dek">${lines(2, 62)}</div><div class="sk-by" data-sk="authors">${lines(1, 48)}</div>${list ? `<div class="sk-acts" data-sk="actions">${bar(24)}${bar(24)}${bar(30)}</div>` : `<div class="sk-why" data-sk="why">${lines(1, 40)}</div><div class="sk-icons" data-sk="actions">${['Pass', 'Save', 'Mark read', 'Read'].map(t => `<span class="sk-icon"><i class="sk"></i><b>${t}</b></span>`).join('')}</div>`}</div>`).join('');
     // Layout A: on a wide screen For you and Following are the list and the open paper, its row at the pane's foot
@@ -7026,7 +7086,7 @@ function skeletonHTML(hash) {
       // Best match to its own row exactly when the results do
       let q = ''; try { q = route.startsWith('search?q=') ? decodeURIComponent(route.slice(9)) : ''; } catch (e) {}
       const count = '00 results' + (q ? ` for "${q}"` : '');
-      return `<div class="sk-listing" data-shape="search"><div class="sk-listing-left"><div class="search-results"><div class="search-box-wrap"><div class="sf" data-sk="box"><div class="sk-search-input">${bar(60)}</div><span class="help">ⓘ</span></div><div class="res-bar" data-sk="bar"><i class="sk sk-search-status">${esc(count)}</i><span class="ctl-btn sk-search-sort" aria-hidden="true"><span class="ctl-pill"><span class="ctl-t">Best</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>${filter}</div></div><div class="sb-page"><div class="search-body" data-sk="body"><div class="paper-list">${[80, 65, 90].map(w => `<div class="sk-search-card" data-sk="card"><div class="sk-search-title">${lines(2, w)}</div><div class="sk-search-meta">${bar(40)}</div><div class="sk-search-by">${bar(36)}</div><div class="sk-search-actions">${bar(25)}${bar(25)}</div></div>`).join('')}</div></div></div></div></div>${pane()}</div>`;
+      return `<div class="sk-listing" data-shape="search"><div class="sk-listing-left"><div class="search-results"><div class="search-box-wrap"><div class="sf" data-sk="box"><div class="sk-search-input">${bar(60)}</div><span class="help">ⓘ</span></div><div class="res-bar" data-sk="bar"><i class="sk sk-search-status">${esc(count)}</i><div class="filter-controls"><span class="ctl-btn sk-search-sort" aria-hidden="true"><span class="ctl-pill"><span class="ctl-t">Best</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span>${filter}</div></div></div><div class="sb-page"><div class="search-body" data-sk="body"><div class="paper-list">${[80, 65, 90].map(w => `<div class="sk-search-card" data-sk="card"><div class="sk-search-title">${lines(2, w)}</div><div class="sk-search-meta">${bar(40)}</div><div class="sk-search-by">${bar(36)}</div><div class="sk-search-actions">${bar(25)}${bar(25)}</div></div>`).join('')}</div></div></div></div></div>${pane()}</div>`;
     }
     if (/^(interest|venue)\//.test(route) || route === 'top') {
       let name = 'Top Papers'; try { if (route !== 'top') name = decodeURIComponent(route.split('/').slice(1).join('/')); } catch (e) {}
@@ -7354,9 +7414,6 @@ function showGlobalSearch(q, fromHash) {
   const ms = document.getElementById('mainScroll');
   const returning = fromHash && Search.q === q && !!Search.job;
   if (freshEntry) Search.origin = { hash: location.hash, scroll: ms.scrollTop };
-  if (!_searchActive && !_paperViewActive) {
-    if (!returning && currentTab === 'all' && Feed.mode === 'foryou' && Feed.interest) SF.interest = [Feed.interest];
-  }
   leaveListView();
   _searchActive = true;
   for (const id of ['sec-papers', 'sec-library', 'sec-venues', 'sec-interests', 'sec-people', 'sec-paper']) document.getElementById(id).classList.remove('active');
@@ -7384,9 +7441,9 @@ function hideGlobalSearch() {
     applyHash();
   }
 }
-function sfEmpty() { return { text: '', any: false, show: 'all', interest: [], venue: [], year: [], list: [] }; }
+function sfEmpty() { return { text: '', any: false, show: 'all', interest: [], venue: [], year: { mode: 'any' }, list: [] }; }
 let SF = sfEmpty();
-const SF_MULTI = ['interest', 'venue', 'year', 'list'];
+const SF_MULTI = ['interest', 'venue', 'list'];
 let _sfChips = [], _sfMemo = null;
 // Kept for the existing one-paper repaint hook. Read and list changes also refresh the facet counts.
 let _searchFilters = { get unread() { return SF.show !== 'all'; } };
@@ -7430,7 +7487,7 @@ function sfWords(text) {
   });
   return out;
 }
-function sfCopy(s) { return { ...s, ...Object.fromEntries(SF_MULTI.map(f => [f, s[f].slice()])) }; }
+function sfCopy(s) { return { ...s, year: filterYear(s.year), ...Object.fromEntries(SF_MULTI.map(f => [f, s[f].slice()])), interest: confirmedPicks(s.interest) }; }
 function sfQuery() { return [..._sfChips.map(k => k.raw), document.getElementById('searchInput')?.value || ''].filter(Boolean).join(' ').trim(); }
 function sfChipRender() {
   const el = document.getElementById('searchChips');
@@ -7470,7 +7527,7 @@ function setSearchFilter(key, value) {   // the match mode, All or Any word; the
 }
 /* Search's sort: kept on this device as the feed's are, and the results drawn again from their top */
 function setSearchSort(v) { v = sortName(v, 'search'); if (v !== SortBy.search) sortSet('search', v); searchFilterRender(true); }
-function clearSearchFilters() { SF.show = 'all'; SF_MULTI.forEach(f => { SF[f] = []; }); searchFilterRender(true); }
+function clearSearchFilters() { filtersClear(); }
 function searchFilterRender(reset) {
   if (!_searchActive || _paperViewActive) return;
   const q = sfQuery();
@@ -7521,38 +7578,29 @@ function sfMemo() {
   if (!_sfMemo || _sfMemo.src !== allPapers || _sfMemo.n !== allPapers.length || _sfMemo.iv !== iv || _sfMemo.text !== _searchText) _sfMemo = { src: allPapers, n: allPapers.length, iv, text: _searchText, vals: new Map(), html: new Map() };
   return _sfMemo;
 }
-function sfVals(p, memo, lists) {
-  const read = readSet.has(paperKey(p));
-  const sig = [p.venue,p.publishing_date,p.date_found,p.arxiv_id,p.url,p.matched_interests,p.machine_strengths,p.match_strengths,p.residual_score,p.relevance_tier,p.user_lists,_editGen,read].join('\u0000');
+function sfVals(p, memo) {
+  const sig = [p.venue,p.publishing_date,p.date_found,p.arxiv_id,p.url,p.matched_interests,p.machine_strengths,p.match_strengths,p.residual_score,p.relevance_tier,p.user_lists,_editGen].join('\u0000');
   let v = memo.vals.get(p);
   if (!v || v.sig !== sig) {
-    const interests = effMatches(p), k = paperKey(p), year = paperFilterYear(p);
-    v = { sig, interest: interests, venue: [paperVenueName(p) || NO_VENUE], year: year === null ? [] : [String(year)],
-      list: lists.filter(n => listHolds(n,k) || nameList(p.user_lists).includes(n)), read, rel: dynamicRelevance(p), score: scoreParts(p).score, latest: latestKey(p), found: p.date_found || '' };
+    v = { sig, rel: dynamicRelevance(p), score: scoreParts(p).score, latest: latestKey(p), found: p.date_found || '' };
     memo.vals.set(p,v);
   }
   return v;
 }
 function sfCompute(q, s) {
-  const keys = sfWords(q), records = [], base = Object.fromEntries(SF_MULTI.map(f => [f,new Map()]));
-  const memo = sfMemo(), lists = [TO_READ,...projectNames()];
+  const keys = sfWords(q), records = [], memo = sfMemo();
+  const state = { ...s, interest: confirmedPicks(s.interest), year: filterYear(s.year) };
   let total = 0;
   for (const p of allPapers) {
     const score = keys.length ? searchScore(p,keys,s.any) : null;
     if (keys.length && !score) continue;
     total++;
-    const v = sfVals(p,memo,lists), failed = [];
-    if (s.show !== 'all' && s.show !== (v.read ? 'read' : 'unread')) failed.push('show');
-    for (const f of SF_MULTI) {
-      v[f].forEach(x => base[f].set(x,(base[f].get(x)||0)+1));
-      if (s[f].length && !s[f].some(x => v[f].includes(x))) failed.push(f);
-    }
-    if (!failed.length) records.push({ p, s: score ?? v.score, rel: v.rel, latest: v.latest, found: v.found });
+    if (filterMatches(p, state, 'search')) { const v = sfVals(p, memo); records.push({ p, s: score ?? v.score, strength: interestStrengthRank(p, state.interest), rel: v.rel, latest: v.latest, found: v.found }); }
   }
-  const rank = (a,b) => b.s-a.s || (REL_ORDER[a.rel]??9)-(REL_ORDER[b.rel]??9) || b.latest[0]-a.latest[0] || cmpStr(a.latest[2],b.latest[2]);   // the tie goes to the newer release, then the id, as bestOrder's
+  const rank = (a,b) => b.strength-a.strength || b.s-a.s || (REL_ORDER[a.rel]??9)-(REL_ORDER[b.rel]??9) || b.latest[0]-a.latest[0] || cmpStr(a.latest[2],b.latest[2]);   // selected strength, then search score and the existing ties
   const sort = SortBy.search;
   records.sort(sort === 'latest' ? (a,b) => latestCmp(a.latest,b.latest) : sort === 'new' ? (a,b) => cmpStr(b.found,a.found) || latestCmp(a.latest,b.latest) : rank);
-  return { keys, records, base, total };
+  return { keys, records, total };
 }
 function sfControls(job) {
   const s = job.sf;
@@ -7639,7 +7687,7 @@ function searchShell() {
   </div>
   <div class="res-bar">
     <span id="searchStatus" role="status" aria-live="polite" aria-atomic="true"></span>
-    <span id="searchSortSlot"></span><span id="searchFilterSlot"></span>
+    <div class="filter-controls"><span id="searchSortSlot"></span><span id="searchFilterSlot"></span></div>
   </div>
 </div>
 <div class="sb-page">
@@ -7662,10 +7710,9 @@ function renderGlobalSearch(q, opts) {
   searchOff();
   SF.text = q;
   _lastSearchQ = q;
-  const s = sfCopy(SF), computed = sfCompute(q,s), {keys,records,base,total} = computed;
-  const active = s.show !== 'all' || SF_MULTI.some(f=>s[f].length);
+  const s = sfCopy(SF), computed = sfCompute(q,s), {keys,records,total} = computed;
   const count = records.length === total ? `${total} result${total !== 1 ? 's' : ''}` : `${records.length} of ${total} results`;
-  const job = { gen: Search.gen, route: location.hash, epoch: Private.epoch, q, tokens: keys, records, sf: s, base, active, committed: false,
+  const job = { gen: Search.gen, route: location.hash, epoch: Private.epoch, q, tokens: keys, records, sf: s, committed: false,
     status: q ? `${count} for "${q}"` : count, empty: !total, typing: opts.typing || Search.entry === location.hash,
     restore: opts.restore, y: opts.restore ? (opts.y !== undefined ? opts.y : document.getElementById('mainScroll').scrollTop) : 0, extent, focus };
   Search.job = job;
@@ -8239,14 +8286,12 @@ const FEED_SORT_KEY = 'scholar_feed_sort_v1';
 const SORT_KEYS = { foryou: FEED_SORT_KEY, following: 'scholar_following_sort_v1', list: 'scholar_listpage_sort_v1', search: 'scholar_search_sort_v1' };
 const SORT_DEFAULT = { foryou: 'best', following: 'new', list: 'new', search: 'best' };
 const SortBy = Object.assign({}, SORT_DEFAULT);
-/* The filters of every screen that lists papers (For you, Following, a list's page): one Filters button and one chooser
-   with Interest (one confirmed interest, or All), Venue and Year (several each). A paper shows when it matches every
-   section that has a choice. Venue and Year are kept per screen on this device (FILTER_KEY, a key no older page reads);
-   the interest is For you's Feed.interest, a list's own (ListView, saved with the list), and Following's here, in memory
-   like For you's. Search keeps its own filters. */
-const FILTER_KEY = 'scholar_filters_v1';
+/* One model and draft panel for For you, Following, lists and search. Venue and the year choice live in v2;
+   v1 stays untouched for pages still running old code. Feed.interest and Following's interest keep the first
+   choice for existing callers; interests holds every choice. Lists keep both fields with their metadata. */
+const FILTER_KEY = 'scholar_filters_v2', FILTER_V1_KEY = 'scholar_filters_v1';
 const NO_VENUE = 'No venue yet';
-const FilterBy = { foryou: { venue: [], year: [] }, following: { interest: null, venue: [], year: [] }, list: { venue: [], year: [] } };
+const FilterBy = { foryou: { interests: [], venue: [], year: { mode: 'any' } }, following: { interest: null, interests: [], venue: [], year: { mode: 'any' } }, list: { venue: [], year: { mode: 'any' } } };
 const FILTER_BTN = { foryou: 'feedFilterBtn', following: 'feedFilterBtn', list: 'listFilterBtn', search: 'searchFilterBtn' };
 /* Phase 25: split, in a list's tab, is how many of keys are the list's own papers (the rest are suggestions); chips,
    in For you, the list each post's chip saves to (feedChipTargets); ladd, the list bar's + Add a paper field when open. */
@@ -8273,7 +8318,7 @@ function followingShown() { return Feed.mode === 'following' && !projectMode() &
 function followingPool(rows = allPapers) { return rows.filter(p => String(p.is_hidden || '').toLowerCase() !== 'true' && !p._goneRemote && !isPassed(p) && !!followMarks(p, true)); }
 function followingSort(arr) {
   const sort = SortBy.following;
-  return sort === 'best' ? bestOrder(arr, FilterBy.following.interest) : sort === 'latest' ? latestOrder(arr) : followingOrder(arr);
+  return sort === 'best' ? bestOrder(arr, filterInterests('following')) : sort === 'latest' ? latestOrder(arr) : followingOrder(arr);
 }
 function followingOrder(arr) {
   const k = new Map(arr.map(p => [p, [p.date_found || '', releaseDay(p) ?? -1e9, paperKey(p)]]));
@@ -8498,7 +8543,7 @@ function feedScreen() { return projectMode() ? 'list' : followingShown() ? 'foll
 function feedSort() { return SortBy[feedScreen()]; }
 /* The screen whose sort menu is on: search, or the feed's own (not Daily's, which is no sorted list) */
 function sortScreen() { return _searchActive && !_paperViewActive ? 'search' : feedActive() ? feedScreen() : null; }
-function feedCtlOn() { return Feed.mode !== 'daily' && !projectMode() && !followingShown(); }   // the interest menu: For you's alone
+function feedCtlOn() { return Feed.mode !== 'daily' && !projectMode() && !followingShown(); }   // For you's control row
 /* Latest: the most recent release first (releaseDay), inside a month the arXiv number (it follows the posting day), then
    the id. Sorts arr in place and returns it; the one order every screen's Latest uses. */
 function latestKey(p) { return [releaseDay(p) ?? -1e9, arxivNum(p), paperKey(p)]; }
@@ -8525,36 +8570,31 @@ function feedInChip(p, name) {
    a project tab, where nothing shows the choice, it goes quietly. Never draws: its callers do. Returns whether For
    you's view changed. */
 function feedChipReconcile() {
-  const fi = FilterBy.following.interest;
-  if (fi !== null) {
-    const now = canonicalInterest(fi), kept = feedChipNames().includes(now);
-    FilterBy.following.interest = kept ? now : null;
-    if (!kept && followingShown()) Feed.switched = true;   // Following shows every paper again, from its top
+  let changed = false;
+  for (const screen of ['foryou', 'following']) {
+    const f = FilterBy[screen], first = screen === 'foryou' ? Feed.interest : f.interest;
+    const before = f.interests.length && f.interests[0] === first ? f.interests : first ? [first] : [];
+    const values = confirmedPicks(before), removed = before.some(n => !values.includes(canonicalInterest(n)));
+    f.interests = values;
+    if (screen === 'foryou') Feed.interest = values[0] || null; else f.interest = values[0] || null;
+    if (removed && screen === feedScreen()) { Feed.switched = true; changed = true; }
+    if (removed && !values.length && screen === 'foryou' && feedActive() && !projectMode()) refreshNotice(`"${esc(before.join(', '))}" is no longer one of your interests, so For you shows every paper.`);
   }
-  if (Feed.interest === null) return false;
-  const now = canonicalInterest(Feed.interest);
-  if (feedChipNames().includes(now)) { Feed.interest = now; return false; }
-  const was = Feed.interest;
-  Feed.interest = null;
-  if (projectMode()) return false;
-  Feed.switched = true;
-  if (feedActive()) refreshNotice(`"${esc(was)}" is no longer one of your interests, so For you shows every paper.`);
-  return true;
+  return changed;
 }
 /* A sort or an interest chosen (interest: a name, or null for All): the feed starts the new view from its top, as
    setProject does for a tab. What is on already goes back to the top. A write of the sort the browser refuses keeps
    the choice for this page and says nothing. */
-function setFeedView(sort, interest, clearAll) {   // clearAll: no venue and no year either (the refresh pill's "See all")
-  const screen = feedScreen();
-  if (Feed.mode === 'daily') return;
+function setFeedView(sort, interest, clearAll) {
+  const screen = feedScreen(); if (Feed.mode === 'daily') return;
   sort = sortName(sort, screen);
-  interest = screen === 'foryou' ? (typeof interest === 'string' && feedChipNames().includes(interest) ? interest : null) : Feed.interest;   // only For you has an interest here
-  const f = FilterBy[screen], wide = !!clearAll && (f.venue.length > 0 || f.year.length > 0);
-  if (sort === SortBy[screen] && interest === Feed.interest && !wide) { if (feedActive()) jumpScroll(document.getElementById('mainScroll'), 0); return; }
+  const want = screen === 'foryou' ? confirmedPicks(interest)[0] || null : Feed.interest;
+  const interestChanged = screen === 'foryou' && want !== Feed.interest;
+  if (sort === SortBy[screen] && !interestChanged && !(clearAll && filtersOn(screen))) { if (feedActive()) jumpScroll(document.getElementById('mainScroll'), 0); return; }
   if (sort !== SortBy[screen]) sortSet(screen, sort);
-  if (wide) { f.venue = []; f.year = []; filterSave(); }
-  Feed.interest = interest; Feed.switched = true;
-  feedLeave();
+  if (clearAll) { filtersClear(); return; }
+  if (interestChanged) { setFilters({ interest: want }); return; }
+  Feed.switched = true; feedLeave();
   if (feedActive()) { renderFeed(); feedCtlSay(); }
 }
 /* ---- the filters ----
@@ -8570,116 +8610,137 @@ function paperFilterYear(p) {
   const label = paperVenueName(p) && String(p.venue || '').match(/\b(20\d{2})\b/), day = releaseDay(p);
   return label ? +label[1] : day === null ? null : new Date(day * 86400000).getUTCFullYear();
 }
-/* The chosen interest of a screen, and whether anything on it is filtered */
-function filterInterest(screen) { return screen === 'foryou' ? Feed.interest : screen === 'following' ? FilterBy.following.interest : listInterest(Feed.project); }
-function filtersOn(screen) {
-  if (screen === 'search') return SF.show !== 'all' || SF_MULTI.some(f => SF[f].length > 0);
-  const f = FilterBy[screen]; return filterInterest(screen) !== null || f.venue.length > 0 || f.year.length > 0; }
-/* A paper shows on a screen when it is about its interest (if one is chosen) and has a picked venue and a picked year (if any) */
-function filterPass(p, screen) {
-  const f = FilterBy[screen], interest = filterInterest(screen);
-  return (interest === null || feedInChip(p, interest))
-    && (!f.venue.length || f.venue.includes(paperVenueName(p) || NO_VENUE))
-    && (!f.year.length || f.year.includes(String(paperFilterYear(p))));
+/* Filters share a model: the panel edits its draft; the row and the papers read its applied state. */
+function confirmedPicks(values) { const names = feedChipNames(); return [...new Set([].concat(values || []).filter(n => typeof n === 'string').map(canonicalInterest).filter(n => names.includes(n)))]; }
+function filterInterests(screen) {
+  if (screen === 'search') return confirmedPicks(SF.interest);
+  if (screen === 'list') return listInterests(Feed.project);
+  const first = screen === 'foryou' ? Feed.interest : FilterBy.following.interest, full = FilterBy[screen].interests;
+  return confirmedPicks(full.length && full[0] === first ? full : first);
 }
-/* The chooser's venues (no venue last) and years (newest first) from a set of values */
+function filterYear(value) {
+  const valid = y => Number.isInteger(+y) && +y >= 1000 && +y <= 9999;
+  if (Array.isArray(value)) { if (!value.every(valid)) return { mode: 'any' }; const ys = value.map(Number); return ys.length ? { mode: 'range', from: Math.min(...ys), to: Math.max(...ys) } : { mode: 'any' }; }
+  if (value?.mode === 'since' && valid(value.since)) return { mode: 'since', since: +value.since };
+  if (value?.mode === 'range' && valid(value.from) && valid(value.to)) return { mode: 'range', from: Math.min(+value.from, +value.to), to: Math.max(+value.from, +value.to) };
+  return { mode: 'any' };
+}
+function filterYearPass(p, year) {
+  const y = filterYear(year); if (y.mode === 'any') return true;
+  const n = paperFilterYear(p);
+  return n !== null && (y.mode === 'since' ? n >= y.since : n >= y.from && n <= y.to);
+}
+function filterYearLabel(year) { const y = filterYear(year); return y.mode === 'since' ? `Since ${y.since}` : y.mode === 'range' ? `${y.from} to ${y.to}` : 'Any time'; }
+function filterState(screen) {
+  const f = screen === 'search' ? SF : FilterBy[screen];
+  return { interest: filterInterests(screen), venue: f.venue.slice(), year: filterYear(f.year), show: screen === 'search' ? SF.show : 'all', list: screen === 'search' ? SF.list.slice() : [] };
+}
+function filterPicks(state) {
+  return [...state.interest.map(value => ({ kind: 'interest', value, label: value })), ...state.venue.map(value => ({ kind: 'venue', value, label: value })),
+    ...(state.year.mode !== 'any' ? [{ kind: 'year', value: '', label: filterYearLabel(state.year) }] : []),
+    ...(state.show !== 'all' ? [{ kind: 'show', value: state.show, label: state.show === 'read' ? 'Read' : 'Unread' }] : []),
+    ...state.list.map(value => ({ kind: 'list', value, label: listLabel(value) }))];
+}
+function filtersOn(screen) { return filterPicks(filterState(screen)).length > 0; }
+function filterMatches(p, state, screen) {
+  const read = readSet.has(paperKey(p));
+  return (!state.interest.length || state.interest.some(n => screen === 'search' ? effMatches(p).includes(n) : feedInChip(p, n)))
+    && (!state.venue.length || state.venue.includes(paperVenueName(p) || NO_VENUE))
+    && filterYearPass(p, state.year)
+    && (state.show === 'all' || state.show === (read ? 'read' : 'unread'))
+    && (!state.list.length || state.list.some(n => listHolds(n, paperKey(p)) || nameList(p.user_lists).includes(n)));
+}
+function filterPass(p, screen) { return filterMatches(p, filterState(screen), screen); }
+function filterScreenPapers(papers, screen) { const state = filterState(screen); return papers.filter(p => filterMatches(p, state, screen)); }
 function venueList(set) { return [...set].sort((a, b) => a === NO_VENUE ? 1 : b === NO_VENUE ? -1 : a.localeCompare(b, undefined, { sensitivity: 'base' })); }
 function yearList(set) { return [...set].sort((a, b) => b - a); }
-/* What the chooser offers: every venue and year among the papers the screen can show (a list's own and its suggestions),
-   and what is picked, so it can be taken off */
-function filterOptions(screen) {
-  const pool = screen === 'list' ? listMembers(Feed.project).concat(listSuggestions(Feed.project, feedPool()).map(x => x.p)) : feedPool(), venues = new Set(FilterBy[screen].venue), years = new Set(FilterBy[screen].year);
-  pool.forEach(p => { venues.add(paperVenueName(p) || NO_VENUE); const y = paperFilterYear(p); if (y !== null) years.add(String(y)); });
-  return { venues: venueList(venues), years: yearList(years) };
+function filterPool(screen) {
+  if (screen === 'search') { const words = sfWords(Search.job?.q ?? Search.q ?? sfQuery()); return allPapers.filter(p => !words.length || searchScore(p, words, SF.any)); }
+  return screen === 'list' ? listMembers(Feed.project) : feedPool();
 }
-/* One screen's chooser: its rows, what is marked, what a pick does to a draft, and how the draft applies. Feed screens:
-   one interest (radio), venues, years. Search keeps its own state (SF): Show, several interests, venues, years, lists. */
-function filterModel(screen) {
-  if (screen === 'search') {
-    const base = Search.job ? Search.job.base : null, confirmed = new Set(feedChipNames());   // only confirmed interests are offered; a stored one that is no longer confirmed reads as All interests
-    const names = f => new Set([...(base ? base[f].keys() : []), ...SF[f]].filter(n => f !== 'interest' || confirmed.has(n)));
-    const level = new Map(allInterests.filter(i => i.status === 'confirmed').map(i => [i.interest_name, LEVEL_RANK[i.relevance_mapping] ?? 3]));
-    const draft = { show: SF.show, interest: new Set(SF.interest.filter(n => confirmed.has(n))), venue: new Set(SF.venue), year: new Set(SF.year), list: new Set(SF.list) };
-    const interests = [...names('interest')].sort((a, b) => (level.get(a) ?? 3) - (level.get(b) ?? 3) || a.localeCompare(b));
-    return { sig: JSON.stringify(feedChipNames()),
-      rows: [...[['all', 'All'], ['unread', 'Unread'], ['read', 'Read']].map(([value, label]) => ({ group: 'Show', kind: 'show', radio: true, value, label })),
-        ...interests.map(value => ({ group: 'Interest', kind: 'interest', value })), ...venueList(names('venue')).map(value => ({ group: 'Venue', kind: 'venue', value })),
-        ...yearList(names('year')).map(value => ({ group: 'Year', kind: 'year', value })), ...[...names('list')].sort((a, b) => listLabel(a).localeCompare(listLabel(b))).map(value => ({ group: 'Lists', kind: 'list', value, label: listLabel(value) }))],
-      isOn: row => row.kind === 'show' ? draft.show === row.value : draft[row.kind].has(row.value),
-      toggle: row => { if (row.kind === 'show') draft.show = row.value; else if (!draft[row.kind].delete(row.value)) draft[row.kind].add(row.value); },
-      choose: () => {},
-      apply: () => setFilters({ show: draft.show, interest: [...draft.interest], venue: [...draft.venue], year: [...draft.year], list: [...draft.list] }) };
-  }
-  const names = feedChipNames(), { venues, years } = filterOptions(screen), now = FilterBy[screen];
-  const draft = { interest: filterInterest(screen), venue: new Set(now.venue), year: new Set(now.year) };
-  return { sig: JSON.stringify(names),
-    rows: [...(names.length ? [null, ...names].map(n => ({ group: 'Interest', interest: n || '' })) : []), ...venues.map(value => ({ group: 'Venue', kind: 'venue', value })), ...years.map(value => ({ group: 'Year', kind: 'year', value }))],
-    isOn: row => row.kind ? draft[row.kind].has(row.value) : row.interest === (draft.interest || ''),
-    toggle: row => { const set = draft[row.kind]; if (!set.delete(row.value)) set.add(row.value); },
-    choose: n => { draft.interest = n || null; },
-    apply: () => setFilters({ interest: draft.interest, venue: [...draft.venue], year: [...draft.year] }) };
+function filterModel(screen, options = true) {
+  const draft = filterState(screen), pool = options ? filterPool(screen) : [], names = options ? feedChipNames() : [], venueCounts = new Map(), years = new Set();
+  pool.forEach(p => { const v = paperVenueName(p) || NO_VENUE; venueCounts.set(v, (venueCounts.get(v) || 0) + 1); const y = paperFilterYear(p); if (y !== null) years.add(String(y)); });
+  draft.venue.forEach(v => { if (!venueCounts.has(v)) venueCounts.set(v, 0); });
+  const venues = venueList(venueCounts.keys()).sort((a, b) => (a === NO_VENUE) - (b === NO_VENUE) || (venueCounts.get(b) - venueCounts.get(a)) || a.localeCompare(b));
+  const count = (state = draft) => pool.filter(p => filterMatches(p, state, screen)).length;
+  let facetSignature = ''; const facetCache = new Map();
+  const facet = (kind, value) => {
+    const signature = JSON.stringify(draft);
+    if (signature !== facetSignature) { facetSignature = signature; facetCache.clear(); }
+    if (!facetCache.has(kind)) {
+      const counts = new Map(), retained = { ...draft, [kind]: [] };
+      for (const p of pool) if (filterMatches(p, retained, screen)) {
+        const values = kind === 'venue' ? [paperVenueName(p) || NO_VENUE] : screen === 'search' ? effMatches(p) : strengthView(p).matches.filter(n => feedInChip(p, n));
+        for (const n of new Set(values)) counts.set(n, (counts.get(n) || 0) + 1);
+      }
+      facetCache.set(kind, counts);
+    }
+    return facetCache.get(kind).get(value) || 0;
+  };
+  return { screen, draft, pool, names, venues, years: yearList(years), lists: [...new Set([TO_READ, ...projectNames(), ...draft.list])], sig: JSON.stringify(names),
+    picks: () => filterPicks(draft), count, facet, apply: () => setFilters(draft) };
 }
 function filterLoad() {
-  let o = null;
-  try { o = JSON.parse(localStorage.getItem(FILTER_KEY)); } catch (e) {}
-  for (const screen of Object.keys(FilterBy)) for (const k of ['venue', 'year']) {
-    const v = o && o[screen] && o[screen][k];
-    FilterBy[screen][k] = Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, 200) : [];
+  let o = null, old = false;
+  try { const value = localStorage.getItem(FILTER_KEY); old = value === null; o = JSON.parse(old ? localStorage.getItem(FILTER_V1_KEY) : value); } catch (e) {}
+  for (const screen of [...Object.keys(FilterBy), 'search']) {
+    const f = screen === 'search' ? SF : FilterBy[screen], v = o && o[screen];
+    f.venue = Array.isArray(v?.venue) ? [...new Set(v.venue.filter(x => typeof x === 'string'))].slice(0, 200) : [];
+    f.year = filterYear(v?.year);
   }
+  if (old && o !== null) filterSave();
 }
 function filterSave() {
-  const o = {}; for (const screen of Object.keys(FilterBy)) o[screen] = { venue: FilterBy[screen].venue, year: FilterBy[screen].year };
-  try { checkedStorageSet(FILTER_KEY, JSON.stringify(o)); } catch (e) {}   // a write the browser refuses keeps the choice for this page
+  const o = {}; for (const screen of [...Object.keys(FilterBy), 'search']) { const f = screen === 'search' ? SF : FilterBy[screen]; o[screen] = { venue: f.venue, year: filterYear(f.year) }; }
+  try { checkedStorageSet(FILTER_KEY, JSON.stringify(o)); } catch (e) {}
 }
-/* Filters chosen (a patch: interest, venue, year; any of them): the screen starts the new view from its top, as a sort
-   does. A list's page draws again where it was (setListInterest saves its interest with the list). */
 function setFilters(patch) {
-  if (sortScreen() === 'search') {   // search keeps its own state (SF): Show (read, unread), several interests, venues, years and lists
+  const screen = sortScreen(); if (!screen) return;
+  if (screen === 'search') {
     if ('show' in patch) SF.show = patch.show;
-    for (const f of SF_MULTI) if (f in patch) SF[f] = [].concat(patch[f] || []).map(String);
-    searchFilterRender(true);
-    return;
+    for (const f of SF_MULTI) if (f in patch) SF[f] = [...new Set([].concat(patch[f] || []).map(String))];
+    SF.interest = confirmedPicks(SF.interest);
+    if ('year' in patch) SF.year = filterYear(patch.year);
+    filterSave(); searchFilterRender(true); return;
   }
-  if (!feedActive()) return;
-  const screen = feedScreen(), f = FilterBy[screen];
-  let changed = false;
-  for (const k of ['venue', 'year']) if (k in patch) {
-    const v = [...new Set(patch[k].map(String))];
-    if (v.join('\n') !== f[k].join('\n')) { f[k] = v; changed = true; }
-  }
-  if (changed) filterSave();
+  const f = FilterBy[screen];
+  if ('venue' in patch) f.venue = [...new Set([].concat(patch.venue || []).map(String))];
+  if ('year' in patch) f.year = filterYear(patch.year);
   if ('interest' in patch) {
-    const want = typeof patch.interest === 'string' && feedChipNames().includes(patch.interest) ? patch.interest : null;
-    if (want !== filterInterest(screen)) {
-      if (screen === 'list') { setListInterest(Feed.project, want); return; }
-      if (screen === 'foryou') Feed.interest = want; else f.interest = want;
-      changed = true;
-    }
+    const want = confirmedPicks(patch.interest);
+    if (screen === 'list') setListInterests(Feed.project, want, false);
+    else { f.interests = want; if (screen === 'foryou') Feed.interest = want[0] || null; else f.interest = want[0] || null; }
   }
-  if (!changed) { jumpScroll(document.getElementById('mainScroll'), 0); return; }
-  if (screen === 'list') { listRelist(); listBarSync(); return; }
-  Feed.switched = true;
-  feedLeave();
+  filterSave();
+  if (screen === 'list') { listRelist(); listBarSync(); feedCtlSay(); return; }
+  Feed.switched = true; feedLeave();
   if (feedActive()) { renderFeed(); feedCtlSay(); }
 }
-function filtersClear() { if (sortScreen() === 'search') clearSearchFilters(); else setFilters({ interest: null, venue: [], year: [] }); }
+function filtersClear() { setFilters({ interest: [], venue: [], year: { mode: 'any' }, show: 'all', list: [] }); }
+function filterRemove(kind, value) {
+  const state = filterState(sortScreen());
+  if (kind === 'year') state.year = { mode: 'any' };
+  else if (kind === 'show') state.show = 'all';
+  else state[kind] = state[kind].filter(v => v !== value);
+  setFilters(state);
+}
 /* Nothing on the screen passes: the one line and the way out */
 function filterEmptyHTML() { return `<p>Nothing here for these filters.</p><div class="feed-end-acts"><button type="button" class="ui-btn" onclick="filtersClear()">Clear filters</button></div>`; }
 /* After a change, for a screen reader: "World models, 12 papers, best first" */
 function feedCtlSay() {
-  const el = document.getElementById('feedCtlStatus');
-  if (el) el.textContent = `${filterInterest(feedScreen()) || 'All papers'}, ${Feed.keys.length} ${Feed.keys.length === 1 ? 'paper' : 'papers'}, ${{ best: 'best first', latest: 'latest first', new: 'recently added first' }[feedSort()]}`;
+  const screen = feedScreen(), n = screen === 'list' ? Feed.split : Feed.keys.length, el = document.getElementById(screen === 'list' ? 'listCtlStatus' : 'feedCtlStatus');
+  if (el) el.textContent = `${filterInterests(screen).join(', ') || 'All papers'}, ${n} ${n === 1 ? 'paper' : 'papers'}, ${{ best: 'best first', latest: 'latest first', new: 'recently added first' }[feedSort()]}`;
 }
-/* Sort keeps its menu; Filters uses the shared chooser sheet. */
-const FEED_MENUS = { sort: { menu: 'feedSortMenu', label: 'Sort' }, filters: { menu: 'dailyInterestSheet', label: 'Filters' } };
+/* Sort keeps its menu; Filters opens the draft panel. */
+const FEED_MENUS = { sort: { menu: 'feedSortMenu', label: 'Sort' }, filters: { menu: 'filtersOverlay', label: 'Filters' } };
 /* The button a menu opens from: the sort or the filters button of the screen it was opened on */
 function feedMenuBtn(kind, screen) { return document.getElementById((kind === 'sort' ? SORT_BTN : FILTER_BTN)[screen || (Feed.menu && Feed.menu.screen) || sortScreen()]); }
 const FEED_CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const FILTER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>';
 const FEED_TICK = '<svg class="sort-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-/* The row: drawn once per mount (Feed.ctlGen: a press on an older row acts in none); the buttons' labels follow in
-   place. An open interest menu closes when the names it lists change (an approval, a rename, a dismissal), and
-   focus goes back to Interests if it was in the menu. Hidden in a project tab. */
+/* The row is drawn once per mount (Feed.ctlGen rejects an older press); labels and chips follow in place.
+   An open Filters panel closes when its confirmed interest names change. */
 /* The sort button, the same on every screen: For you's row, Following's, a list's bar and search's results bar */
 function sortBtnHTML(screen) {
   return `<button type="button" class="ctl-btn ctl-sort" id="${SORT_BTN[screen]}" data-menu="sort" aria-haspopup="menu" aria-expanded="false" aria-controls="${FEED_MENUS.sort.menu}" onclick="openFeedMenu('sort', this)"><span class="ctl-pill"><span class="ctl-t">${SORT_LABEL[SortBy[screen]]}</span>${FEED_CHEVRON}</span></button>`;
@@ -8691,9 +8752,9 @@ function sortBtnSync(btn, screen) {
   btn.setAttribute('aria-label', 'Sort: ' + label); btn.setAttribute('aria-expanded', String(!!Feed.menu && Feed.menu.kind === 'sort' && Feed.menu.screen === screen));
   if (t && t.textContent !== label) t.textContent = label;
 }
-/* The Filters button: the funnel alone, in the accent colour while anything on its screen is filtered */
+/* The Filters button and the picked-value chips, shared by all screens. */
 function filterBtnHTML(screen) {
-  return `<button type="button" class="ctl-btn ctl-filter" id="${FILTER_BTN[screen]}" data-menu="filters" aria-label="Filters" aria-haspopup="dialog" aria-expanded="false" aria-controls="dailyInterestSheet" onclick="openFeedMenu('filters', this)"><span class="ctl-pill">${FILTER_ICON}</span></button>`;
+  return `<button type="button" class="ctl-btn ctl-filter" id="${FILTER_BTN[screen]}" data-menu="filters" aria-label="Filters" aria-haspopup="dialog" aria-expanded="false" aria-controls="filtersSheet" onclick="openFeedMenu('filters', this)"><span class="ctl-pill">${FILTER_ICON}<span>Filters</span><span class="filter-badge" hidden></span></span></button><span class="filter-values" id="${screen}FilterValues"></span>`;
 }
 /* The open chooser follows what it lists: other interests, or its button gone, and it closes (what was chosen is dropped) */
 function filterMenuSync() {
@@ -8701,7 +8762,11 @@ function filterMenuSync() {
 }
 function filterBtnSync(btn, screen) {
   if (!btn) return;
-  btn.classList.toggle('on', filtersOn(screen));
+  const model = filterModel(screen, false), picks = model.picks(), badge = btn.querySelector('.filter-badge');
+  btn.classList.toggle('on', picks.length > 0);
+  if (badge) { badge.hidden = !picks.length; badge.textContent = picks.length || ''; }
+  const box = document.getElementById(screen + 'FilterValues') || btn.nextElementSibling;
+  if (box?.classList.contains('filter-values')) box.innerHTML = picks.map(p => `<span class="chip filter-chip" data-filter-chip><button type="button" class="filter-chip-name" onclick="openFeedMenu('filters')">${esc(p.label)}</button><button type="button" class="filter-chip-x" data-kind="${p.kind}" data-value="${dataAttr(p.value)}" aria-label="Remove ${dataAttr(p.label)}" onclick="filterRemove(this.dataset.kind, this.dataset.value)">×</button></span>`).join('') + (picks.length ? '<button type="button" class="filter-clear" data-filter-clear onclick="filtersClear()">Clear all</button>' : '');
   btn.setAttribute('aria-expanded', String(!!Feed.menu && Feed.menu.kind === 'filters' && Feed.menu.screen === screen));
 }
 function feedCtlHTML() {
@@ -8736,9 +8801,7 @@ function openFeedMenu(kind, btn) {
   Feed.menu = { id: ++Feed.seq, kind, screen, sig: model ? model.sig : null };
   if (model) {
     const opening = Feed.menu;
-    openInterestSheet({ button: btn, title: 'Filters', keep: true, rows: model.rows, isOn: model.isOn, toggle: model.toggle, choose: model.choose,   // a choice applies when the sheet closes
-      live: () => Feed.menu === opening && sortScreen() === screen && opening.sig === JSON.stringify(feedChipNames()),
-      close: () => { closeFeedMenu(true); model.apply(); const b = feedMenuBtn('filters', screen); if (b) b.focus({ preventScroll: true }); } });   // focus stays on the button through a redraw
+    openFiltersPanel(model, btn, opening);
     return;
   }
   const m = document.createElement('div');
@@ -10411,9 +10474,9 @@ function tasteOrder(pool, interest = null) {
 function feedOrder(pool) {
   Feed.near = null; Feed.split = 0; Feed.chips = new Map();
   if (projectMode()) return listOrder(Feed.project, pool);
-  if (followingShown()) { const keys = followingSort(pool.filter(p => filterPass(p, 'following'))).map(paperKey); if (isOwner()) Feed.chips = feedChipTargets(keys); return keys; }   // Phase 31
-  const view = pool.filter(p => filterPass(p, 'foryou'));
-  const sort = SortBy.foryou, keys = (sort === 'new' ? byNew(view.slice()) : sort === 'latest' ? latestOrder(view.slice()) : tasteOrder(view, Feed.interest)).map(paperKey);
+  if (followingShown()) { const keys = followingSort(filterScreenPapers(pool, 'following')).map(paperKey); if (isOwner()) Feed.chips = feedChipTargets(keys); return keys; }   // Phase 31
+  const view = filterScreenPapers(pool, 'foryou');
+  const sort = SortBy.foryou, keys = (sort === 'new' ? byNew(view.slice()) : sort === 'latest' ? latestOrder(view.slice()) : tasteOrder(view, filterInterests('foryou'))).map(paperKey);
   if (isOwner()) Feed.chips = feedChipTargets(keys);
   return keys;
 }
@@ -10589,67 +10652,100 @@ function dailyResume() {
   if (dailyView() && Refresh.staged?.texts.dailyCurrent !== undefined) refreshShow();
   return dailyAdopt();
 }
-/* One chooser for Daily's interests and for every screen's Filters; callers retain their own state and validity checks.
-   A row is an interest (one at a time: radio) or, with row.kind, a pick (row.value, shown as row.label; a checkbox, or a
-   radio with row.radio; options.toggle takes it). Options.isOn(row) says what is marked (default: options.chosen); with options.keep a pick marks in place and
-   the sheet stays until Done. */
+/* Daily and the remaining single-interest list chooser keep their own one-choice rows. The Filters panel
+   shares the sheet lifecycle below, with its own content and an explicit Apply. */
 const InterestPicker = { cur: null, seq: 0, back: false, afterClose: null };
 function interestPickerHTML(label, attrs = '', count = '') {
   return `<button type="button" class="daily-picker" aria-haspopup="dialog" aria-expanded="false" aria-controls="dailyInterestSheet" ${attrs}><span class="daily-picker-name">${esc(label)}</span>${count ? `<span class="daily-picker-count">${esc(count)}</span>` : ''}${FEED_CHEVRON}</button>`;
 }
-function openInterestSheet(options) {
+/* Shared sheet lifecycle: viewport, inert page, focus trap and the existing Back step. */
+function openSheetModal(options, s) {
   if (InterestPicker.cur) InterestPicker.cur.close();
-  const epoch = capturePrivateEpoch(), opening = InterestPicker.cur = { ...options, id: ++InterestPicker.seq };
-  const live = () => InterestPicker.cur === opening && opening.live();
-  const s = document.createElement('div'); s.id = 'dailyInterestSheet'; s.className = 'save-sheet'; s.dataset.picker = String(opening.id);
-  let group = '';
-  const isOn = row => options.isOn ? options.isOn(row) : row.interest === (options.chosen || ''), several = options.rows.some(row => row.kind);
-  s.innerHTML = `<div class="sh-panel" role="dialog" aria-modal="true" aria-labelledby="dailyInterestTitle">
-    <div class="sh-head"><span class="sh-grip" aria-hidden="true"></span><div class="sh-what"><b id="dailyInterestTitle">${esc(options.title)}</b></div><button type="button" class="sh-done daily-interest-done">Done</button></div>
-    <div class="sh-list" role="${several ? 'group' : 'radiogroup'}" aria-label="${dataAttr(options.title)}">${options.rows.map((row, i) => {
-      const heading = row.group && row.group !== group ? `<h3 class="daily-interest-group">${esc(row.group)}</h3>` : ''; group = row.group;
-      const on = isOn(row);
-      return heading + (row.kind
-        ? `<button type="button" class="sh-row daily-interest-row" role="${row.radio ? 'radio' : 'checkbox'}" data-i="${i}" data-kind="${row.kind}" data-value="${dataAttr(row.value)}" aria-checked="${on}"><span class="sh-n">${esc(row.label ?? row.value)}</span></button>`
-        : `<button type="button" class="sh-row daily-interest-row${row.left === 0 ? ' done' : ''}" role="radio" data-i="${i}" data-interest="${dataAttr(row.interest)}" data-n="${dataAttr(row.interest)}" aria-checked="${on}" aria-current="${on}"><span class="sh-n">${esc(row.interest || 'All interests')}</span>${row.left === undefined ? '' : `<span class="daily-interest-left">${row.left ? row.left + ' left' : 'Done'}</span>`}</button>`);
-    }).join('')}</div></div>`;
+  const opening = InterestPicker.cur = { ...options, id: ++InterestPicker.seq, el: s };
+  const epoch = capturePrivateEpoch(), live = () => InterestPicker.cur === opening && opening.live();
   const close = privateCallback(() => { checkPrivateEpoch(epoch); if (live()) opening.close(); });
-  s.onclick = e => { if (e.target === s) close(); };
-  s.querySelector('.sh-done').onclick = close;
-  const mark = () => s.querySelectorAll('.daily-interest-row').forEach(b => {
-    const on = isOn(options.rows[+b.dataset.i]);
-    b.setAttribute('aria-checked', String(on)); if (b.hasAttribute('aria-current')) b.setAttribute('aria-current', String(on));
-  });
-  s.querySelectorAll('.daily-interest-row').forEach(b => { b.onclick = privateCallback(() => {
-    checkPrivateEpoch(epoch); if (!live()) return;
-    const row = options.rows[+b.dataset.i];
-    if (row.kind) options.toggle(row); else options.choose(row.interest);
-    if (options.keep && live()) mark();
-  }); });
-  opening.viewport = privateCallback(() => { const v = window.visualViewport; if (!v) return; Object.assign(s.style, { top: v.offsetTop + 'px', left: v.offsetLeft + 'px', width: v.width + 'px', height: v.height + 'px', right: 'auto', bottom: 'auto' }); s.querySelector('.sh-panel').style.maxHeight = (v.height * .9) + 'px'; });
+  s.dataset.picker = String(opening.id);
+  s.addEventListener('click', e => { if (e.target === s) close(); });
+  opening.viewport = privateCallback(() => { const v = window.visualViewport; if (!v) return; Object.assign(s.style, { top: v.offsetTop + 'px', left: v.offsetLeft + 'px', width: v.width + 'px', height: v.height + 'px', right: 'auto', bottom: 'auto' }); if (!options.fullHeight) s.querySelector('.sh-panel').style.maxHeight = (v.height * .9) + 'px'; });
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', opening.viewport); window.visualViewport.addEventListener('scroll', opening.viewport); }
   document.body.appendChild(s); opening.viewport(); popIn(s);
-  // A modal, as the review sheet: the page under it is inert until it closes, and Tab stays inside it
   opening.inert = [...document.body.children].filter(el => el !== s && !el.inert && el.tagName !== 'SCRIPT');
   opening.inert.forEach(el => { el.inert = true; });
   s.addEventListener('keydown', e => {
+    if (options.dismissEscape && e.key === 'Escape' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); close(); return; }
     if (e.key !== 'Tab') return;
-    const items = [...s.querySelectorAll('button:not([disabled])')]; if (!items.length) return;
+    const items = [...s.querySelectorAll('button:not([disabled]), input, select, textarea, [tabindex="0"]')].filter(el => !el.closest('[hidden]'));
+    if (!items.length) return;
     if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items.at(-1).focus(); }
     else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0].focus(); }
     else if (!s.contains(document.activeElement)) { e.preventDefault(); items[0].focus(); }
   });
   if (options.button) options.button.setAttribute('aria-expanded', 'true');
   if (!InterestPicker.back) interestSheetStep(opening);
-  const first = s.querySelector('[aria-current="true"]') || s.querySelector('[aria-checked="true"]') || s.querySelector('.daily-interest-row');
+  return { opening, live, close };
+}
+function openInterestSheet(options) {
+  const s = document.createElement('div'); s.id = 'dailyInterestSheet'; s.className = 'save-sheet';
+  let group = '';
+  s.innerHTML = `<div class="sh-panel" role="dialog" aria-modal="true" aria-labelledby="dailyInterestTitle">
+    <div class="sh-head"><span class="sh-grip" aria-hidden="true"></span><div class="sh-what"><b id="dailyInterestTitle">${esc(options.title)}</b></div><button type="button" class="sh-done daily-interest-done">Done</button></div>
+    <div class="sh-list" role="radiogroup" aria-label="${dataAttr(options.title)}">${options.rows.map((row, i) => {
+      const heading = row.group && row.group !== group ? `<h3 class="daily-interest-group">${esc(row.group)}</h3>` : ''; group = row.group;
+      const on = row.interest === (options.chosen || '');
+      return heading + `<button type="button" class="sh-row daily-interest-row${row.left === 0 ? ' done' : ''}" role="radio" data-i="${i}" data-interest="${dataAttr(row.interest)}" data-n="${dataAttr(row.interest)}" aria-checked="${on}" aria-current="${on}"><span class="sh-n">${esc(row.interest || 'All interests')}</span>${row.left === undefined ? '' : `<span class="daily-interest-left">${row.left ? row.left + ' left' : 'Done'}</span>`}</button>`;
+    }).join('')}</div></div>`;
+  const { live, close } = openSheetModal(options, s);
+  s.querySelector('.sh-done').onclick = close;
+  s.querySelectorAll('.daily-interest-row').forEach(b => { b.onclick = privateCallback(() => { if (live()) options.choose(options.rows[+b.dataset.i].interest); }); });
+  const first = s.querySelector('[aria-current="true"]') || s.querySelector('.daily-interest-row');
   if (first) { first.focus({ preventScroll: true }); const list = s.querySelector('.sh-list'); list.scrollTop = Math.max(0, first.offsetTop + first.offsetHeight - list.clientHeight); }
   return s;
+}
+function openFiltersPanel(model, button, menu) {
+  const s = document.createElement('div'); s.id = 'filtersOverlay'; s.className = 'save-sheet';
+  s.innerHTML = `<div class="sh-panel" id="filtersSheet" role="dialog" aria-modal="true" aria-label="Filters" aria-labelledby="filtersTitle"><div class="filters-head"><span class="sh-grip" aria-hidden="true"></span><button type="button" class="filters-close" id="filtersClose" aria-label="Close Filters">×</button><h2 id="filtersTitle">Filters</h2></div><div class="filters-body"></div><div class="filters-foot"><button type="button" class="filter-clear" data-filter-clear>Clear all</button><button type="button" class="ui-btn" id="filtersApply"></button></div></div>`;
+  const { live, close } = openSheetModal({ button, dismissEscape: true, fullHeight: true, live: () => Feed.menu === menu && sortScreen() === model.screen && menu.sig === JSON.stringify(feedChipNames()), close: () => closeFeedMenu(true) }, s);
+  const d = model.draft, body = s.querySelector('.filters-body'); let venueQuery = '', allVenues = false;
+  const row = (kind, value, label = value) => {
+    const on = kind === 'show' ? d.show === value : d[kind].includes(value), n = ['interest', 'venue'].includes(kind) ? model.facet(kind, value) : null;
+    return `<button type="button" class="filter-option" role="${kind === 'show' ? 'radio' : 'checkbox'}" data-kind="${kind}" data-value="${dataAttr(value)}" aria-checked="${on}"${n === 0 ? ' data-zero' : ''}><span class="filter-option-name">${esc(label)}</span>${n === null ? '' : `<span class="filter-count">${n}</span>`}</button>`;
+  };
+  const venuesHTML = () => {
+    const found = model.venues.filter(v => v.toLowerCase().includes(venueQuery.trim().toLowerCase())), cut = !venueQuery.trim() && !allVenues && found.length > 6;
+    return (cut ? found.slice(0, 6) : found).map(v => row('venue', v)).join('') + (!found.length ? '<p class="filter-group">No venue matches.</p>' : '') + (cut ? `<button type="button" class="filter-clear" data-filter-more>Show all ${found.length} venues</button>` : '');
+  };
+  const paint = () => {
+    const y = body.scrollTop, focus = document.activeElement, hadFocus = body.contains(focus), selector = focus?.id ? '#' + focus.id : focus?.dataset.kind ? `[data-kind="${focus.dataset.kind}"][data-value="${CSS.escape(focus.dataset.value)}"]` : focus?.dataset.year ? `[data-year="${focus.dataset.year}"]` : focus?.dataset.range ? `[data-range="${focus.dataset.range}"]` : null;
+    const year = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(new Date());
+    const groups = ['Core', 'Related'].map(group => { const ns = model.names.filter(n => (allInterests.find(i => i.interest_name === n)?.relevance_mapping === 'definitely') === (group === 'Core')); return ns.length ? `<p class="filter-group">${group}</p>${ns.map(n => row('interest', n)).join('')}` : ''; }).join('');
+    const years = [...new Set([...model.years, ...(d.year.mode === 'range' ? [String(d.year.from), String(d.year.to)] : [])])].sort((a, b) => b - a);
+    const opts = chosen => years.map(y => `<option value="${y}"${+y === +chosen ? ' selected' : ''}>${y}</option>`).join('');
+    const pills = [['any', 'Any time'], ...[0, 1, 2, 4].map(n => ['since:' + (year - n), 'Since ' + (year - n)]), ['range', 'Custom range']].map(([value, label]) => `<button type="button" class="filter-year" data-year="${value}" aria-pressed="${value === d.year.mode || value === 'since:' + d.year.since}">${label}</button>`).join('');
+    body.innerHTML = (model.screen === 'search' ? `<section><h3>Show</h3>${[['all', 'All'], ['unread', 'Unread'], ['read', 'Read']].map(([v, l]) => row('show', v, l)).join('')}</section>` : '')
+      + `<section><h3>Interest</h3>${groups}</section><section><h3>Venue</h3><input id="filterVenueSearch" type="search" placeholder="Search venues" aria-label="Search venues" autocomplete="off" value="${dataAttr(venueQuery)}"><div id="filterVenueRows">${venuesHTML()}</div></section><section><h3>Year</h3><div class="filter-years">${pills}</div><div class="filter-range"${d.year.mode === 'range' ? '' : ' hidden'}><label>From<select data-range="from" aria-label="From">${opts(d.year.from)}</select></label><label>To<select data-range="to" aria-label="To">${opts(d.year.to)}</select></label></div></section>`
+      + (model.screen === 'search' ? `<section><h3>Lists</h3>${model.lists.map(n => row('list', n, listLabel(n))).join('')}</section>` : '');
+    const n = model.count(), apply = s.querySelector('#filtersApply'); apply.disabled = !n; apply.textContent = n ? `Show ${n} ${n === 1 ? 'paper' : 'papers'}` : 'No papers match';
+    body.scrollTop = y; const nextFocus = selector ? s.querySelector(selector) : hadFocus ? s.querySelector('#filterVenueSearch') : null; nextFocus?.focus({ preventScroll: true });
+  };
+  s.addEventListener('click', privateCallback(e => {
+    if (!live()) return; const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'filtersClose') { close(); return; }
+    if (b.id === 'filtersApply') { if (b.disabled) return; close(); model.apply(); requestAnimationFrame(() => feedMenuBtn('filters', model.screen)?.focus({ preventScroll: true })); return; }
+    if (b.hasAttribute('data-filter-clear')) { Object.assign(d, { interest: [], venue: [], year: { mode: 'any' }, show: 'all', list: [] }); }
+    else if (b.hasAttribute('data-filter-more')) allVenues = true;
+    else if (b.dataset.kind) { const k = b.dataset.kind, v = b.dataset.value; if (k === 'show') d.show = v; else if (d[k].includes(v)) d[k] = d[k].filter(n => n !== v); else d[k].push(v); }
+    else if (b.dataset.year) { const v = b.dataset.year; d.year = v === 'any' ? { mode: 'any' } : v === 'range' ? { mode: 'range', from: +(model.years.at(-1) || new Date().getFullYear()), to: +(model.years[0] || new Date().getFullYear()) } : { mode: 'since', since: +v.split(':')[1] }; }
+    else return; paint();
+  }));
+  s.addEventListener('input', privateCallback(e => { if (live() && e.target.id === 'filterVenueSearch') { venueQuery = e.target.value; s.querySelector('#filterVenueRows').innerHTML = venuesHTML(); } }));
+  s.addEventListener('change', privateCallback(e => { if (live() && e.target.dataset.range) { d.year[e.target.dataset.range] = +e.target.value; paint(); } }));
+  paint(); s.querySelector('#filtersClose').focus({ preventScroll: true });
 }
 function closeInterestSheet() {
   const opening = InterestPicker.cur; if (!opening) return;
   InterestPicker.cur = null;
   if (window.visualViewport) { window.visualViewport.removeEventListener('resize', opening.viewport); window.visualViewport.removeEventListener('scroll', opening.viewport); }
-  const s = document.getElementById('dailyInterestSheet'); if (s) s.remove();
+  const s = opening.el || document.getElementById('dailyInterestSheet'); if (s) s.remove();
   (opening.inert || []).forEach(el => { el.inert = false; });
   if (opening.button) opening.button.setAttribute('aria-expanded', 'false');
   if (typeof history !== 'undefined' && history.state?.scoutInterestPicker === opening.id) {
@@ -11418,14 +11514,14 @@ function listSuggestions(name, pool) {
   return rank.sort((x, y) => x.at[0] - y.at[0] || x.at[1] - y.at[1] || x.at[2] - y.at[2] || x.at[3] - y.at[3]);
 }
 function listOrder(name, pool) {
-  const chosen = listInterest(name), mine = listMembers(name).filter(p => filterPass(p, 'list')), sort = SortBy.list;
+  const state = filterState('list'), chosen = state.interest, mine = listMembers(name).filter(p => filterMatches(p, state, 'list')), sort = SortBy.list;
   const shown = sort === 'best' ? bestOrder(mine, chosen) : sort === 'latest' ? latestOrder(mine) : mine, keys = shown.map(paperKey);   // Recently added: the list's own order, newest added first
   Feed.split = keys.length; Feed.near = new Map(); Feed.lsig = listSig(name);
-  const sug = listSuggestions(name, pool).filter(x => filterPass(x.p, 'list'));   // the filters apply to the suggestions too
+  const sug = listSuggestions(name, pool).filter(x => filterMatches(x.p, state, 'list'));   // the filters apply to the suggestions too
   sug.forEach(x => Feed.near.set(x.key, x.count));
   return keys.concat(sug.map(x => x.key));
 }
-function listSig(name) { return JSON.stringify([name, listMembers(name).map(paperKey), [...listNotFor(name)], listInterest(name), FilterBy.list.venue, FilterBy.list.year]); }
+function listSig(name) { return JSON.stringify([name, listMembers(name).map(paperKey), [...listNotFor(name)], listInterests(name), FilterBy.list.venue, FilterBy.list.year]); }
 function listStale() { return listTabShown() && Feed.lsig !== listSig(Feed.project); }
 /* A post in a list's tab: one of the list's papers (before Feed.split), still in it; or a suggestion, still one */
 function listPostView(k, p) {
@@ -11538,7 +11634,7 @@ function listBarRender() {
 function listBarHTML() {
   const n = Feed.project;
   return `<div class="lb-row"><button type="button" class="lb-back" id="listBackBtn" aria-label="Back to lists" onclick="listPageBack()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 class="lb-name" id="listName" title="${dataAttr(listLabel(n))}">${esc(listLabel(n))}</h2>${n === TO_READ ? '' : `<button type="button" class="lb-more" id="listMoreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${dataAttr(n)}" onclick="openListMenu(this, Feed.project, 'more')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>`}<span class="lb-grow"></span><button type="button" class="lb-add" id="listAddBtn" aria-expanded="false" aria-controls="listAddBox" onclick="listAddOpen()"><span class="lb-pill">+ Add a paper</span></button></div>`
-    + `<div class="lb-addbox" id="listAddBox" hidden></div><div class="lb-int" id="listIntRow" hidden>${sortBtnHTML('list')}${filterBtnHTML('list')}</div>`;
+    + `<div class="lb-addbox" id="listAddBox" hidden></div><div class="lb-int" id="listIntRow" hidden>${sortBtnHTML('list')}${filterBtnHTML('list')}<p class="ctl-status" id="listCtlStatus" role="status" aria-live="polite"></p></div>`;
 }
 function listBarSync() {
   const bar = document.getElementById('listBar');
@@ -11701,21 +11797,23 @@ function listAddSettle() {
    keeps it and a deleted one drops it. An interest holds the papers about or partly about it, as For you's does; All
    brings back the rest. */
 const ListView = { interest: new Map(), ids: new Map() };
-function listInterest(n) {
-  if (!ListView.interest.has(n)) return null;
-  const now = canonicalInterest(ListView.interest.get(n));
-  if (!feedChipNames().includes(now)) { ListView.interest.delete(n); return null; }
-  ListView.interest.set(n, now);
-  return now;
+function listInterests(n) {
+  const m = listEntry(n), source = m && hasOwn(m, 'interest') ? listInterestFields(m) : { interest: ListView.interest.get(n) || null };
+  const picks = confirmedPicks(source.interests || source.interest);
+  if (picks.length) ListView.interest.set(n, picks[0]); else ListView.interest.delete(n);
+  return picks;
 }
-function setListInterest(n, interest) {
-  interest = typeof interest === 'string' && feedChipNames().includes(interest) ? interest : null;
-  if (interest === listInterest(n)) return;
+function listInterest(n) { return listInterests(n)[0] || null; }
+function setListInterests(n, values, redraw = true) {
+  const interests = confirmedPicks(values), interest = interests[0] || null;
+  if (JSON.stringify(interests) === JSON.stringify(listInterests(n))) return;
   if (interest === null) ListView.interest.delete(n); else ListView.interest.set(n, interest);
-  saveListMeta({ [n]: { ...(listEntry(n) || {}), created: listDates(n).created || new Date().toISOString(), at: new Date().toISOString(), interest } });
-  if (listTabShown() && Feed.project === n && feedActive()) { listRelist(); listBarSync(); }
+  saveListMeta({ [n]: { ...(listEntry(n) || {}), created: listDates(n).created || new Date().toISOString(), at: new Date().toISOString(), interest, interests } });
+  if (!redraw) return;
+  if (listTabShown() && Feed.project === n && feedActive()) { listRelist(); listBarSync(); feedCtlSay(); }
   if (currentTab === 'library' && !_paperViewActive && !_listViewActive && !_searchActive) libGroupRedraw(libGroupKey(n));
 }
+function setListInterest(n, interest) { setListInterests(n, interest ? [interest] : []); }
 /* A small number for each list name, for the ids of its Library group's controls (ids cannot hold every name) */
 function listUid(n) { if (!ListView.ids.has(n)) ListView.ids.set(n, ListView.ids.size + 1); return ListView.ids.get(n); }
 
@@ -11854,7 +11952,7 @@ function feedTeardown() {
       gen: Feed.gen + 1, tabsGen: Feed.tabsGen + 1, tabNames: null, recs: new Map(), focus: null, sheet: null, edit: null, noted: false, layout: null, obs: null, more: 0,
       interest: null, ctlGen: Feed.ctlGen + 1, menu: null, drawing: false, headObs: null, split: 0, chips: new Map(), ladd: null, lsig: null, pressDeferred: false, pane: null, paneGen: Feed.paneGen + 1, paneAt: 0 });   // the sort is read back at sign-in
     Object.assign(SortBy, SORT_DEFAULT);   // the sorts are read back from this device at sign-in
-    for (const f of Object.values(FilterBy)) { f.venue = []; f.year = []; if ('interest' in f) f.interest = null; }   // so are the venues and years
+    for (const f of Object.values(FilterBy)) { f.venue = []; f.year = { mode: 'any' }; if ('interest' in f) f.interest = null; if ('interests' in f) f.interests = []; }   // so are the venues and years
     _projectNear = { sig: null, rows: null, map: null }; _listEv = null; cleanup(() => rowIndexClear());
     _chipNear = { rows: null, gen: -1, map: new Map() }; _listAddAt = new Map(); ListAdd.pending = null; ListView.interest.clear(); ListView.ids.clear();   // Phase 25: each list's choice lasts the visit
   }
@@ -12019,7 +12117,7 @@ pullBind();
    button underneath (as on iOS). Scrolling outside still closes it and scrolls. Short-lived hints don't count: the venue
    tooltip, and the score breakdown while it's only hovered (counted, a mouse click on its (i) closed it instead of
    keeping it open). */
-const POPOVERS = '#dailyInterestSheet.open, #saveSheet.open, #feedSortMenu, .list-menu, #readerMenu.open, .copy-dd, .interest-dropdown, .abs-popup, .relevance-popup[data-pinned], #chatHist, #keptPaperMenu, #paperMenu, #chatTextMenu';
+const POPOVERS = '#filtersOverlay.open, #dailyInterestSheet.open, #saveSheet.open, #feedSortMenu, .list-menu, #readerMenu.open, .copy-dd, .interest-dropdown, .abs-popup, .relevance-popup[data-pinned], #chatHist, #keptPaperMenu, #paperMenu, #chatTextMenu';
 let _dismissTap = null;
 function closePopovers() {
   chatTextClose(true);
@@ -15462,6 +15560,7 @@ function renameInterestRow(i, name) {
   allInterests.forEach(x => { if (x !== i && x.related_to) x.related_to = renameInRelated(x.related_to, old, name); });
   aliasMap.cache = null;
   if (FilterBy.following.interest === old) FilterBy.following.interest = name;
+  for (const screen of ['foryou', 'following']) FilterBy[screen].interests = FilterBy[screen].interests.map(n => n === old ? name : n);
   if (Feed.interest === old) Feed.interest = name;   // For you's chosen interest follows: a row made here and not saved has no alias to find it by
 }
 /* Saves the card's edit: { name, notes, related_to }. Returns '' or what is wrong with the name. */
@@ -27151,7 +27250,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
     'setFeedView', 'setFilters', 'filtersClear', 'feedMenuChoose', 'feedCtlSync', 'openFeedMenu', 'placeFeedMenu',
     // Phase 25 (Sol's review #1): a list's interest menu, in its tab and in Library, and what it draws; closeListMenu stays
     // callable after the sign-in went, as closeFeedMenu does. Save to from the page and a row opens the sheet (fix round)
-    'openListMenu', 'placeListMenu', 'listMenuChoose', 'setListInterest', 'listBarRender', 'listBarSync', 'listRelist', 'libGroupRedraw', 'openSaveTo',
+    'openListMenu', 'placeListMenu', 'listMenuChoose', 'setListInterest', 'setListInterests', 'listBarRender', 'listBarSync', 'listRelist', 'libGroupRedraw', 'openSaveTo',
     'refreshPaper', 'viewsSync', 'paperBarSync', 'paperViewSync', 'libraryRepaint', 'placeFixedMenu', 'rowsSync', 'searchRepaint', 'libraryDrawn',
     'renderPapers', 'renderEmailPapers', 'renderWeekPulse', 'renderTopPapers',
     'openLatestDigest', 'openAlert', 'openGroup', 'openVenue', 'setVenueYear', 'openTopList', 'showList',
