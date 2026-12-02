@@ -11245,7 +11245,7 @@ function dailyRender(focus, keepInterest) {
   if (!dailyView() || Daily.press || Daily.sheet || Daily.picker || Feed.sheet?.btn?.closest('.daily-feed')) return;
   dailyTick();
   const box = document.getElementById('topStories'); if (!box) return;
-  const previousArea = box.querySelector('.daily-area'), previousPaper = box.querySelector('.daily-card .pd-article')?.dataset.pid, previousScroll = previousArea?.scrollTop || 0;
+  const previousArea = box.querySelector('.daily-area'), previousArticle = box.querySelector('.daily-card .pd-article'), previousPaper = previousArticle?.dataset.pid || previousArticle?.dataset.briefWait, previousScroll = previousArea?.scrollTop || 0;
   const previousInterest = box.querySelector('#dailyBody .daily-picker-name')?.textContent, previousList = box.querySelector('.daily-list')?.scrollTop || 0;
   const old = box.querySelector('.daily-card'), hadFocus = !!focus || old && old.contains(document.activeElement);
   const briefKey = old?.contains(document.activeElement) && document.activeElement?.closest('[data-brief]') ? briefFocusKey(document.activeElement) : null;
@@ -25556,8 +25556,6 @@ function uploadListAt(n, id) { return (n === TO_READ ? (_uploads[id] || {}).toRe
 /* ---- Ten questions on this device ----
    One tap, one streamed call on this device's key, for library papers and uploads alike. The shared recipe comes
    from ingest/brief.py and brief_instructions.md. Uploads keep encrypted answers; library answers use briefs/. */
-// Temporary: pages open before this release must have reloaded before plain upload answers are written. A later release deletes this gate.
-const UPLOAD_PLAIN_BRIEFS_FROM = Date.parse('2026-11-20T15:00:00Z');
 const UploadQuestions = { jobs: new Map(), pending: new Map(), serial: 0, recipe: null };
 const UPLOAD_QUESTIONS_SPACE = /(?:[^\S\ufeff]|[\x1c-\x1f\x85])+/;   // Python's str.split() whitespace
 function uploadQuestionsCancel(id) {
@@ -26316,7 +26314,7 @@ function briefLinks(el) {
 }
 
 /* ---- the section, its buttons and display state ---- */
-function briefCanAsk(p) { return isPrivate() && isOwner() && briefEligible(p) && (!p.uploaded || Date.now() >= UPLOAD_PLAIN_BRIEFS_FROM); }
+function briefCanAsk(p) { return isPrivate() && isOwner() && briefEligible(p); }
 function briefSectionState(p) {
   if (!briefEligible(p)) return '';
   const r = Brief.files.get(p.id);
