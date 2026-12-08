@@ -41,7 +41,7 @@ Config.promise.catch(failConfig); // Attach immediately, even if the body has no
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..600&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha384-D/t0ZMqQW31H3az8ktEiNb39wyKnS82iFY52QPACM+IjKW3jDUhyIgh2PApRqJZs" crossorigin="anonymous" defer></script>
@@ -1797,7 +1797,16 @@ body:has(#saveBar.visible[data-state="push"]) .main-scroll, body:has(#saveBar.vi
 .md-table th { color: var(--text); font-size: 12px; font-weight: 600; border-bottom-color: var(--line); }
 .md-table td:first-child { color: var(--text); font-weight: 500; }
 .md-table tr:last-child td { border-bottom: none; }
-.md-table .cite-chip { max-width: 11em; }   /* a fixed cap: a % one counts as none when the table sizes its columns, and the pill would ask for its whole quote */
+.md-table .cite-chip, .md-table .ref-chip { max-width: 11em; }
+/* A citation in a chat answer (8 December 2026, Dhruv: "a simple ref style much like alphaxiv", "I like section name"):
+   a small chip after the claim with a jump icon and the section the passage sits under, else its page. The quoted words
+   are its tooltip and the passage the tap jumps to. Notes keep their pills. */
+.ref-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 14em; height: 1.6em; margin-left: 2px; padding: 0 8px 0 6px; vertical-align: 0.06em; border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--text) 5%, transparent); color: color-mix(in srgb, var(--text) 80%, transparent); font: 500 0.8em/1 var(--chat-font, inherit); white-space: nowrap; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.ref-glue { white-space: nowrap; }
+.ref-chip span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ref-chip svg { flex: none; width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ref-chip:hover { border-color: var(--accent); color: var(--text); }
+.ref-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }   /* a fixed cap: a % one counts as none when the table sizes its columns, and the pill would ask for its whole quote */
 @container (max-width: 520px) {
   .md-table:not([data-cols="2"]) :is(table, tbody, tr, td) { display: block; }
   .md-table:not([data-cols="2"]) thead { display: none; }
@@ -1894,7 +1903,7 @@ body.rp-splitting, body.rp-splitting * { user-select: none !important; -webkit-u
 .rp-tabs button { background: none; border: none; color: var(--text-muted); font: inherit; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 6px; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .rp-tabs button:hover { color: var(--text); }
 .rp-tabs button.on { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.chat-root { --chat-text: 13.5px; flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.chat-root { --chat-text: 15px; --chat-font: 'Golos Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .chat-setup { padding: 22px 18px; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); }
 .chat-setup p { margin: 0 0 12px; }
 .chat-setup code { font-size: 12px; background: rgba(255,255,255,0.07); padding: 1px 5px; border-radius: 4px; }
@@ -1909,17 +1918,17 @@ body.rp-splitting, body.rp-splitting * { user-select: none !important; -webkit-u
 .chat-empty p { margin: 2px 0 12px; }
 .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chat-msg.you { align-self: flex-end; max-width: 88%; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 12px 12px 4px 12px; padding: 8px 11px; }
-.chat-you-text { font-size: var(--chat-text); line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-you-text { font-size: var(--chat-text); line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 .chat-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
 .chat-pills:last-child { margin-bottom: 0; }
 .chat-quote, .chat-mention { font-size: calc(var(--chat-text) * 12 / 13.5); color: var(--text-secondary); background: rgba(255,255,255,0.05); border-radius: 999px; padding: 0 8px; line-height: 1.6; }
 .chat-msg.claude { position: relative; }
-.chat-md { font-size: var(--chat-text); line-height: 1.6; color: var(--text-secondary); overflow-wrap: anywhere; }
+.chat-md { font-size: var(--chat-text); line-height: 1.65; color: var(--text-secondary); overflow-wrap: anywhere; }
 .chat-md > :first-child { margin-top: 0; }
 /* Chat text follows one device preference; shared notes and all panel controls keep their sizes. */
 .chat-scroll { min-height: 0; line-height: 1.6; }
 .chat-msg { flex-shrink: 0; min-width: 0; }
-.chat-root :is(.chat-scroll, .chat-attach) { font-size: var(--chat-text); }
+.chat-root :is(.chat-scroll, .chat-attach) { font-family: var(--chat-font); font-size: var(--chat-text); }
 .chat-root :is(.chat-scroll, .chat-attach) :is(.cite-chip, .chat-att) { font-size: calc(var(--chat-text) * 12 / 13.5); }
 .chat-root :is(.chat-scroll, .chat-attach) .cp-page { font-size: calc(var(--chat-text) * 10.5 / 13.5); }
 .chat-scroll .chat-dim, .chat-scroll .chat-error { font-size: calc(var(--chat-text) * 12.5 / 13.5); }
@@ -1967,7 +1976,7 @@ body.rp-splitting, body.rp-splitting * { user-select: none !important; -webkit-u
 .chat-att button:hover { color: var(--text); }
 .chat-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px 5px 10px; transition: border-color 0.15s; container-type: inline-size; }
 .chat-box:focus-within { border-color: var(--accent); }
-.chat-box textarea { width: 100%; box-sizing: border-box; background: none; border: none; resize: none; color: var(--text); font: inherit; font-size: var(--chat-text) !important; line-height: 1.5; outline: none; max-height: 180px; }
+.chat-box textarea { width: 100%; box-sizing: border-box; background: none; border: none; resize: none; color: var(--text); font: inherit; font-family: var(--chat-font); font-size: var(--chat-text) !important; line-height: 1.5; outline: none; max-height: 180px; }
 .chat-box-row { display: flex; align-items: center; gap: 4px; }
 .chat-select { appearance: none; -webkit-appearance: none; field-sizing: content; min-width: 0; max-width: 118px; text-overflow: ellipsis; font: inherit; font-size: 12px; color: var(--text-muted); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 5px center; border: none; border-radius: 6px; padding: 4px 16px 4px 6px; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
 .chat-select:not(.effort) { flex-shrink: 0; }
@@ -7281,7 +7290,11 @@ function safeLinks(el) {
 /* Restore generated Markdown fragments only into text, never into attributes. */
 function markdownSlots(html, slots) {
   const tmp = document.createElement('div'); tmp.innerHTML = html;
-  const plain = i => { const slot = document.createElement('template'); slot.innerHTML = slots[+i] || ''; return slot.content.textContent; };
+  const plain = i => {   // a citation chip shows only its section, so in an attribute it reads as its words and page
+    const slot = document.createElement('template'); slot.innerHTML = slots[+i] || '';
+    const cite = slot.content.firstElementChild;
+    return cite && cite.dataset.quote != null && cite.dataset.page ? `\u201c${cite.dataset.quote}\u201d (p. ${cite.dataset.page})` : slot.content.textContent;
+  };
   tmp.querySelectorAll('*').forEach(el => [...el.attributes].forEach(attr => {
     if (!/@@SLOT\d+@@/.test(attr.value)) return;
     if (attr.name === 'style') { el.removeAttribute(attr.name); return; }
@@ -23101,10 +23114,10 @@ async function chatConnect() { const _authEpoch = capturePrivateEpoch();
 }
 
 const CHAT_TEXT_KEY = 'scout_chat_text_v1';
-const CHAT_TEXT_SIZES = [13.5, 15, 16.5, 18, 20];
+const CHAT_TEXT_SIZES = [13.5, 15, 16.5, 18, 20], CHAT_TEXT_DEFAULT = 15;   // alphaXiv's size (8 December 2026)
 let chatTextSize = (() => {
-  try { const value = Number(localStorage.getItem(CHAT_TEXT_KEY)); return CHAT_TEXT_SIZES.includes(value) ? value : CHAT_TEXT_SIZES[0]; }
-  catch (e) { return CHAT_TEXT_SIZES[0]; }
+  try { const value = Number(localStorage.getItem(CHAT_TEXT_KEY)); return CHAT_TEXT_SIZES.includes(value) ? value : CHAT_TEXT_DEFAULT; }
+  catch (e) { return CHAT_TEXT_DEFAULT; }
 })();
 function chatHeadHTML(offline = false) {
   return `<div class="rp-head chat-head">${paneHeadStart('chat')}<span class="grow"></span><button class="rp-icon-btn ${Chat.refreshing ? 'spinning' : ''}" id="chatRefreshBtn" onclick="chatRefresh()" title="Reload this chat" aria-label="Reload chat"${offline || Chat.refreshing ? ' disabled' : ''}>${ICON_REFRESH}</button><button class="rp-icon-btn" id="chatTextBtn" onclick="chatTextToggle(this)" title="Text size" aria-label="Text size" aria-haspopup="menu" aria-expanded="false">Aa</button>${chatHistoryControlsHTML()}${paneClose('chat')}</div>`;
@@ -23406,7 +23419,7 @@ function chatToolLabel(t) { return { WebSearch: 'Searching the web…', WebFetch
   web_search: 'Searching the web…', web_fetch: 'Reading a web page…', view_pages: 'Looking at the PDF…', search_library: 'Looking through your library…', compaction: 'Condensing this chat…' }[t] || (t ? 'Working…' : ''); }
 
 /* Markdown with clickable citations [[p.N "exact words"]], and cards for notes/highlights Claude was asked to add */
-const QUOTE_RE = /\[\[p\.(\d+)\s+"([^"\]\n]*)"\]\]/g;
+const QUOTE_RE = /\[\[p\.(\d+)\s+"([^"\]\n]*)"(?:\s*§\s*([^\]\n]{1,80}?))?\s*\]\]/g;
 function citeQuotePill(page, quote, tok, pageOnly) {
   if (pageOnly) return `<button class="cite-chip quote-chip page-only" data-page="${dataAttr(String(page))}" data-quote="${dataAttr(quote)}" title="${dataAttr('Page ' + page + ' \u00b7 click to go to it')}"><span class="cp-page">p.\u00a0${esc(String(page))}</span></button>`;
   if (tok) return `<span class="cite-chip cite-pill quote-chip" contenteditable="false" draggable="false" data-tok="${dataAttr(tok)}" data-page="${dataAttr(String(page))}" data-quote="${dataAttr(quote)}" title="${dataAttr('\u201c' + shortQuote(quote, 300) + '\u201d \u00b7 click to go to it')}"><span class="cp-page">p.\u00a0${esc(String(page))}</span><span class="cp-q">${esc(shortQuote(quote, 48))}</span></span>`;
@@ -23417,13 +23430,31 @@ function citeQuotePill(page, quote, tok, pageOnly) {
    quote is written out as text and only the page is a pill. */
 const CITE_LEADS = new Set('it its is are was were be been being the a an of on in into onto to that which who whose as by for with from and or but than this these those they we he she you can could will would must may might should does do did has have had at via how what where when whether so such their our his her also then thus namely called'.split(' '));
 const CITE_VERBS = new Set('is are was were be being been can could will would must may might should has have had does do did which that who whose'.split(' '));
-function quoteReplacer(slot) {
-  return (m, page, q, off, src) => {
+const ICON_REF = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 13.5h8a1.5 1.5 0 0 0 1.5-1.5V6.5"/><path d="M7 9l6.5-6.5M9.5 2.5h4v4"/></svg>';
+function citeSection(section) { const s = String(section || '').replace(/[*_`"\u201c\u201d#]/g, '').replace(/\s+/g, ' ').trim(); return s.length > 40 ? s.slice(0, 39).trimEnd() + '\u2026' : s; }
+function citeRefChip(page, quote, section) {
+  const name = citeSection(section);
+  return `<button class="ref-chip quote-chip" data-page="${dataAttr(String(page))}" data-quote="${dataAttr(quote)}" title="${dataAttr('\u201c' + shortQuote(quote, 300) + '\u201d \u00b7 page ' + page)}" aria-label="${dataAttr((name ? name + ', ' : '') + 'page ' + page)}">${ICON_REF}<span>${esc(name || 'p.\u00a0' + page)}</span></button>`;
+}
+/* A chip and the punctuation right after it stay on one line, so a full stop never starts a line by itself. */
+function refGlue(root) {
+  root.querySelectorAll('.ref-chip').forEach(chip => {
+    const next = chip.nextSibling, m = next && next.nodeType === 3 && next.data.match(/^[.,;:!?)\]]+/);
+    if (!m) return;
+    const glue = document.createElement('span'); glue.className = 'ref-glue';
+    chip.replaceWith(glue); glue.append(chip, m[0]);
+    next.data = next.data.slice(m[0].length); if (!next.data) next.remove();
+  });
+}
+/* Chat answers draw chips (`chips`); notes keep their pills. */
+function quoteReplacer(slot, chips) {
+  const pill = (page, q, section, pageOnly) => chips ? citeRefChip(page, q, section) : citeQuotePill(page, q, null, pageOnly);
+  return (m, page, q, section, off, src) => {
     const before = src.slice(Math.max(0, off - 40), off).replace(/@@SLOT\d+@@/g, ' ');
     const w = (before.match(/([A-Za-z]+)\s*$/) || [])[1];
     const qw = (String(q).match(/^([a-z]+)\b/) || [])[1];   // or the quote itself carries on the sentence ("The encoder [[p.4 "is the …"]]")
-    if ((w && CITE_LEADS.has(w.toLowerCase())) || (qw && CITE_VERBS.has(qw) && !/[.!?:;]\s*$/.test(before))) return slot(esc(q)) + ' ' + slot(citeQuotePill(page, q, null, true));   // as text, untouched by Markdown (phi_obs)
-    return slot(citeQuotePill(page, q));
+    if ((w && CITE_LEADS.has(w.toLowerCase())) || (qw && CITE_VERBS.has(qw) && !/[.!?:;]\s*$/.test(before))) return slot(esc(q)) + ' ' + slot(pill(page, q, section, true));   // as text, untouched by Markdown (phi_obs)
+    return slot(pill(page, q, section));
   };
 }
 /* Update a live element from freshly rendered HTML, touching only what changed: while Claude writes, the finished
@@ -23468,12 +23499,12 @@ async function renderChatMarkdown(el, text, msgIdx) { const _authEpoch = capture
       return slot(`<div class="chat-card"><div class="chat-card-head">Highlight${h ? ` · ${esc(h[2])}` : ''}${msgIdx != null ? `<button class="chat-card-btn" onclick="chatApplyBlock(${msgIdx},${i})">${chatBlockDone(msgIdx, i) ? 'Added' : 'Add'}</button>` : ''}</div>${h ? citeQuotePill(h[1], h[3]) : esc(body)}</div>`);
     }
     return slot(`<div class="chat-card"><div class="chat-card-head">Note${msgIdx != null ? `<button class="chat-card-btn" onclick="chatApplyBlock(${msgIdx},${i})">${chatBlockDone(msgIdx, i) ? 'In your notes' : 'Save to notes'}</button>` : ''}</div><div class="md" data-card-note="${i}"></div></div>`);
-  }).replace(QUOTE_RE, quoteReplacer(slot))
+  }).replace(QUOTE_RE, quoteReplacer(slot, true))
     .replace(/\$\$([\s\S]+?)\$\$/g, (m, tex) => slot(katex.renderToString(tex, { displayMode: true, throwOnError: false, trust: false, strict: 'ignore', maxExpand: 500 })))
     .replace(/(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$/g, (m, pre, tex) => pre + slot(katex.renderToString(tex, { throwOnError: false, trust: false, strict: 'ignore', maxExpand: 500 })));
   let html = DOMPurify.sanitize(marked.parse(src, { breaks: true, gfm: true }), { USE_PROFILES: { html: true }, FORBID_ATTR: ['style'], FORBID_TAGS: ['style'] });
   html = markdownSlots(html, slots);
-  const tmp = document.createElement('div'); tmp.innerHTML = html; mdTables(tmp);
+  const tmp = document.createElement('div'); tmp.innerHTML = html; mdTables(tmp); refGlue(tmp);
   const blocks = chatBlocks(text);
   tmp.querySelectorAll('[data-card-note]').forEach(n => { const b = blocks[+n.dataset.cardNote]; n.dataset.cardSrc = b ? b.body.length + ':' + b.body.slice(-40) : ''; });
   morphChat(el, tmp.innerHTML);
@@ -23988,7 +24019,7 @@ const API_STATES = new Set(['apikey_refused', 'api_blocked', 'api_credits']);
 const API_STOPPED_LINE = '\n\n*The answer stopped here. Send a message to try again.*';
 /* The bridge's SYSTEM (bridge/scholar_bridge.py) for the API: view_pages instead of Read, search_library instead of
    Grep, and links to the web pages it relied on. Kept with each conversation from its first turn, unchanged. */
-const API_SYSTEM = "You are a research assistant inside the user's paper-reading app. The user is reading one paper; its full text is given in <paper> in the conversation (page-marked). To look at a figure, table or equation layout, call view_pages with the pages you need (at most 4 at a time). Images the user attaches come with their message.\n\nEach message may start with <context>: the user's current highlights, comments and notes on this paper (they change as they read), their research interests, and sometimes other papers they @-mentioned. Use them; don't repeat them back.\n\nCiting the paper: whenever you point to something in the paper, cite it with its exact words in this form: [[p.N \"exact words from the paper\"]] (N = page). The quote must be contiguous and verbatim (no ellipses, no paraphrase), a phrase to a sentence long, with symbols as they appear in the text. The app shows each citation only as a small clickable pill (page number and a few words), so the reader cannot read its words: it is a footnote marker, never part of your prose. Every sentence, list item and table cell must say everything on its own, as if the citation were deleted; put the citation right after the claim it supports. Wrong: \"Predicates live on [[p.2 \"the low-dimensional state space\"]]\" (reads as \"Predicates live on p.2 the low-dime…\"). Right: \"Predicates are defined over a low-dimensional state space [[p.2 \"the low-dimensional state space\"]].\" A citation never replaces words, and a table cell never consists of only a citation. Tables are where this slips most: wrong \"| $\\phi$ | The sensor. It [[p.4 \"is the observation function\"]]. |\", right \"| $\\phi$ | The sensor: maps the true state to what the sensors observe [[p.4 \"is the observation function\"]]. |\". Before sending, reread each sentence with its citations removed; if any is incomplete, rewrite it. Use [[p.N \"...\"]] only for the paper being read (its pills jump within it); cite other papers, including ones the user @-mentions, in plain text by title or author, with a page if useful.\n\nOther papers: search_library searches the user's library index (tab-separated, one paper per line: id, title, authors, date, venue, topics, one-line summary, and flags such as starred, read, notes) and returns the matching lines. When they refer to another paper by description (\"the Ames backup-CBF paper\", \"the conformal STL one I read last month\"), call it with a few keywords (try a few) to identify it. If more than one could fit, ask them with a short numbered list of titles. Once you know which paper(s) they mean, reply with only one line per paper, ```paper <id>```, and nothing else: the app then sends you that paper's text and the user's own notes on it, and you continue answering their question. Papers they @-mention arrive the same way, in <other-paper>.\n\nNotes and highlights: never add to the user's notes unless they explicitly ask you to. When they do, put each note in a fenced block ```note ... ``` (Markdown; you may cite with [[p.N \"...\"]] inside), and each highlight as ```highlight p.N color \"exact words\"``` (color is one of orange, green, blue, red, purple). The app saves them for the user.\n\nThe web: you can search the web and read web pages. Link the web pages you relied on. Prefer a paper's abstract or HTML page; open a PDF from the web only when you need its full text, because each PDF stays in the conversation and costs far more.\n\nBe direct and concise; use Markdown and $math$ / $$math$$. The chat is a narrow side panel (often under 400px): keep tables to about three columns of short cells, and put citations in the text after the table rather than inside its cells. Say when something is your inference rather than in the paper.";
+const API_SYSTEM = "You are a research assistant inside the user's paper-reading app. The user is reading one paper; its full text is given in <paper> in the conversation (page-marked). To look at a figure, table or equation layout, call view_pages with the pages you need (at most 4 at a time). Images the user attaches come with their message.\n\nEach message may start with <context>: the user's current highlights, comments and notes on this paper (they change as they read), their research interests, and sometimes other papers they @-mentioned. Use them; don't repeat them back.\n\nCiting the paper: whenever you point to something in the paper, cite it with its exact words and the section they sit under, in this form: [[p.N \"exact words from the paper\" § Section]] (N = page; Section = the paper's own heading for that part, at most four words and without its number, such as § Introduction, § Problem formulation or § Experiments; § Abstract for the abstract). The quote must be contiguous and verbatim (no ellipses, no paraphrase), a phrase to a sentence long, with symbols as they appear in the text. The app shows each citation only as a small clickable chip with the section name, so the reader cannot read its words: it is a footnote marker, never part of your prose. Every sentence, list item and table cell must say everything on its own, as if the citation were deleted; put the citation right after the claim it supports. Wrong: \"Predicates live on [[p.2 \"the low-dimensional state space\"]]\" (reads as \"Predicates live on p.2 the low-dime…\"). Right: \"Predicates are defined over a low-dimensional state space [[p.2 \"the low-dimensional state space\" § Problem formulation]].\" A citation never replaces words, and a table cell never consists of only a citation. Tables are where this slips most: wrong \"| $\\phi$ | The sensor. It [[p.4 \"is the observation function\"]]. |\", right \"| $\\phi$ | The sensor: maps the true state to what the sensors observe [[p.4 \"is the observation function\" § Method]]. |\". Before sending, reread each sentence with its citations removed; if any is incomplete, rewrite it. Use [[p.N \"...\"]] only for the paper being read (its pills jump within it); cite other papers, including ones the user @-mentions, in plain text by title or author, with a page if useful.\n\nOther papers: search_library searches the user's library index (tab-separated, one paper per line: id, title, authors, date, venue, topics, one-line summary, and flags such as starred, read, notes) and returns the matching lines. When they refer to another paper by description (\"the Ames backup-CBF paper\", \"the conformal STL one I read last month\"), call it with a few keywords (try a few) to identify it. If more than one could fit, ask them with a short numbered list of titles. Once you know which paper(s) they mean, reply with only one line per paper, ```paper <id>```, and nothing else: the app then sends you that paper's text and the user's own notes on it, and you continue answering their question. Papers they @-mention arrive the same way, in <other-paper>.\n\nNotes and highlights: never add to the user's notes unless they explicitly ask you to. When they do, put each note in a fenced block ```note ... ``` (Markdown; you may cite with [[p.N \"...\"]] inside), and each highlight as ```highlight p.N color \"exact words\"``` (color is one of orange, green, blue, red, purple). The app saves them for the user.\n\nThe web: you can search the web and read web pages. Link the web pages you relied on. Prefer a paper's abstract or HTML page; open a PDF from the web only when you need its full text, because each PDF stays in the conversation and costs far more.\n\nBe direct and concise; use Markdown and $math$ / $$math$$. The chat is a narrow side panel (often under 400px): keep tables to about three columns of short cells, and put citations in the text after the table rather than inside its cells. Say when something is your inference rather than in the paper.";
 const API_CLIENT_TOOLS = [
   { name: 'search_library', description: 'Search the user\'s library index: titles, authors, dates, venues, topics, one-line summaries and flags (never their notes). Returns the header line and up to 15 best-matching lines, tab-separated.',
     input_schema: { type: 'object', properties: { query: { type: 'string', description: 'A few keywords: words from the title, an author, a topic or a venue.' } }, required: ['query'], additionalProperties: false }, strict: true },
@@ -25033,7 +25064,7 @@ function citePillHTML(tok, id, rest, notesObj, editable) {
 }
 
 /* --- the note editor: text with citation pills; _rnDraft always holds the plain-text form --- */
-const ANY_CITE_RE = /\[\[cite:([\w-]+)([^\]\n]*)\]\]|\[\[p\.(\d+)\s+"([^"\]\n]*)"\]\]/g;
+const ANY_CITE_RE = /\[\[cite:([\w-]+)([^\]\n]*)\]\]|\[\[p\.(\d+)\s+"([^"\]\n]*)"(?:\s*§\s*[^\]\n]{1,80}?)?\s*\]\]/g;
 function pillsHTML(text, notesObj, editable) {
   let out = '', last = 0;
   const seg = t => esc(t).replace(/\n/g, '<br>');
