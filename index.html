@@ -20054,10 +20054,11 @@ const nfAll = () => { requireOwner(); const epoch = capturePrivateEpoch(); retur
 
 /* ---- GitHub I/O for the small notes files ---- */
 function ghHeaders() { requireOwner(); return { 'Authorization': `Bearer ${localStorage.getItem('gh_pat')}`, 'Accept': 'application/vnd.github+json' }; }
-async function ghNoteRead(name) { const _authEpoch = capturePrivateEpoch(); requireOwner();
-  if (isPrivate()) { const file = await privateAwait(privateReadFile(VAULT_DIR + name, true), _authEpoch); return file ? { sha: file.sha, env: JSON.parse(file.text) } : null; }
+/* ref pins the read to one commit (a notes save reads every file at the head it will commit on); none reads the branch */
+async function ghNoteRead(name, ref = null) { const _authEpoch = capturePrivateEpoch(); requireOwner();
+  if (isPrivate()) { const file = await privateAwait(privateReadFile(VAULT_DIR + name, true, null, null, ref), _authEpoch); return file ? { sha: file.sha, env: JSON.parse(file.text) } : null; }
   if (hasPAT()) {
-    const res = await privateAwait(ownerFetch(`${_ghFileUrl(VAULT_DIR + name)}?ref=${GH_BRANCH}&_=${Date.now()}`, { headers: ghHeaders(), cache: 'no-store' }), _authEpoch);
+    const res = await privateAwait(ownerFetch(`${_ghFileUrl(VAULT_DIR + name)}?ref=${encodeURIComponent(ref || GH_BRANCH)}&_=${Date.now()}`, { headers: ghHeaders(), cache: 'no-store' }), _authEpoch);
     if (res.status === 404) return null;
     if (!res.ok) throw _ghFail(res, 'read of ' + name);
     const j = await privateAwait(res.json(), _authEpoch); requireOwner();
@@ -20344,9 +20345,12 @@ async function pushNotes() { const _authEpoch = capturePrivateEpoch();
       const states = (await privateAwait(usAll(), _authEpoch)).filter(([name, rec]) => UPLOAD_STATE_NAME.test(name) && rec && rec.dirty);   // UPLOAD STATE: its own database
       if (_reviewRecordsWork) { await privateAwait(_reviewRecordsWork, _authEpoch); attempt--; continue; }
       if (!dirty.length && !states.length) break;
+      // Every remote copy is read at this head and the commit goes on top of it only: a save from another device that
+      // lands meanwhile moves the branch, the commit is refused, and the next attempt reads and merges it
+      const head = await privateAwait(isPrivate() ? privateHeadCommit() : upPdfHead(_authEpoch), _authEpoch); requireOwner(); checkVaultGeneration(generation);
       const out = [];
       for (const [name, rec] of states) {   // joined with GitHub's copy by the features' own merges, never mergePaperNotes
-        const remote = await privateAwait(ghNoteRead(name), _authEpoch); requireOwner(); checkVaultGeneration(generation);
+        const remote = await privateAwait(ghNoteRead(name, head), _authEpoch); requireOwner(); checkVaultGeneration(generation);
         let env = rec.env;
         if (remote && remote.env.updated !== rec.base) {
           validateVaultEnvelope(remote.env);
@@ -20357,7 +20361,7 @@ async function pushNotes() { const _authEpoch = capturePrivateEpoch();
         out.push({ name, rec, env, state: true });
       }
       for (const [name, rec] of dirty) {
-        const remote = await privateAwait(ghNoteRead(name), _authEpoch); requireOwner(); checkVaultGeneration(generation);
+        const remote = await privateAwait(ghNoteRead(name, head), _authEpoch); requireOwner(); checkVaultGeneration(generation);
         let env = rec.env;
         if (remote && remote.env.updated !== rec.base && name !== '_vault.json') {
           const mine = await privateAwait(vaultDecrypt(rec.env, key), _authEpoch), theirs = await privateAwait(vaultDecrypt(remote.env, key), _authEpoch);
@@ -20379,7 +20383,7 @@ async function pushNotes() { const _authEpoch = capturePrivateEpoch();
       checkVaultGeneration(generation);
       const papers = out.filter(o => !o.state && !o.name.startsWith('_')).length;
       try {
-        await privateAwait(ghCommitFiles(out.map(o => ({ path: VAULT_DIR + o.name, content: JSON.stringify(o.env) })), `Update encrypted notes (${papers} paper${papers === 1 ? '' : 's'})`), _authEpoch);
+        await privateAwait(ghCommitFiles(out.map(o => ({ path: VAULT_DIR + o.name, content: JSON.stringify(o.env) })), `Update encrypted notes (${papers} paper${papers === 1 ? '' : 's'})`, head), _authEpoch);
       } catch (e) { checkPrivateEpoch(_authEpoch); checkVaultGeneration(generation);
         if (e.conflict && attempt < 3) continue;   // someone else committed meanwhile: read, merge, try again
         throw e;
